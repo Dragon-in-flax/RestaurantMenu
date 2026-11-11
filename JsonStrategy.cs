@@ -24,10 +24,11 @@ namespace RestaurantMenu
                 string safeComposition = EscapeJson(dish.Composition);
 
                 sb.AppendLine("  {");
-                sb.AppendLine($"    \"name\": \"{safeName}\",");
+                sb.AppendLine($"    \"name\": \"{safeName}\","); 
                 sb.AppendLine($"    \"category\": \"{safeCategory}\",");
                 sb.AppendLine($"    \"composition\": \"{safeComposition}\",");
-                sb.AppendLine($"    \"price\": {dish.Price}");
+                string priceStr = dish.Price.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                sb.AppendLine($"    \"price\": {priceStr}");
 
                 //Запятая если не последнее блюдо
                 if (i < dishes.Count - 1) sb.AppendLine("  },");
