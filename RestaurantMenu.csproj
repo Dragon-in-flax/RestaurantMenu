@@ -56,6 +56,7 @@
     <Compile Include="FormatterContext.cs" />
     <Compile Include="HtmlStrategy.cs" />
     <Compile Include="IFormatStrategy.cs" />
+    <Compile Include="JsonStrategy.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">

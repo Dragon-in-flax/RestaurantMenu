@@ -22,6 +22,7 @@ namespace RestaurantMenu
             //Варианты выбора стратегии
             cmbFormat.Items.Add("Обычный текст");
             cmbFormat.Items.Add("HTML");
+            cmbFormat.Items.Add("JSON");
             cmbFormat.SelectedIndex = 0; //Обычный теуст по умолчанию
         }
 
@@ -42,9 +43,13 @@ namespace RestaurantMenu
             {
                 _formatter.SetStrategy(new HtmlStrategy());
             }
+            else if (cmbFormat.SelectedIndex == 2)
+            {
+                _formatter.SetStrategy(new JsonStrategy());
+            }
 
-            //Отправка данных в контекст стратегии
-            string result = _formatter.ExecuteFormatting(_dishes);
+                //Отправка данных в контекст стратегии
+                string result = _formatter.ExecuteFormatting(_dishes);
             textBox.Text = result; //вывод
         }
 
