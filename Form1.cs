@@ -13,9 +13,12 @@ namespace RestaurantMenu
     public partial class Form1 : Form
     {
         //Список блюд
-        private List<Dish> _dishes = new List<Dish>();
+        //private List<Dish> _dishes = new List<Dish>();
         //Переключатель стратегии
         private FormatterContext _formatter = new FormatterContext();
+        //Издатель (Наблюдаемый)
+        //public MenuPublisher _publisher = new MenuPublisher();
+
         public Form1()
         {
             InitializeComponent();
@@ -28,7 +31,7 @@ namespace RestaurantMenu
 
         private void btnGenerate_Click(object sender, EventArgs e)
         {
-            if (_dishes.Count == 0)
+            if (GlobalData.Dishes.Count == 0)
             {
                 MessageBox.Show("Сначала добавьте хотя бы одно блюдо!", "Список пуст");
                 return;
@@ -49,7 +52,7 @@ namespace RestaurantMenu
             }
 
                 //Отправка данных в контекст стратегии
-                string result = _formatter.ExecuteFormatting(_dishes);
+                string result = _formatter.ExecuteFormatting(GlobalData.Dishes);
             textBox.Text = result; //вывод
         }
 
@@ -74,7 +77,7 @@ namespace RestaurantMenu
 
             //Создает новое блюдо
             Dish newDish = new Dish(name, category, composition, price);
-            _dishes.Add(newDish); //Добавляет в список
+            GlobalData.Dishes.Add(newDish); // Добавляет в глобальный список
 
             //Отображение в реальном времени в ListBox
             lstDishes.Items.Add($"{name} – {price} руб.");
@@ -84,6 +87,34 @@ namespace RestaurantMenu
             txtCategory.Clear();
             txtComposition.Clear();
             txtPrice.Clear();
+
+            // ФОРМИРУЕТ СОБЫТИЕ И РАССЫЛАЕМ ЕГО!
+            string notificationMessage = $"Добавлено новое блюдо: '{name}' | Категория: {category} | Цена: {price} руб.";
+
+            GlobalData.MenuPub.Notify(notificationMessage);
+
+            MessageBox.Show("Блюдо добавлено, уведомления разосланы подписчикам меню!");
+        }
+
+        private void btnOpenSubscribers_Click(object sender, EventArgs e)
+        {
+            //Создает вторую форму и передает туда Издателя и подписчиков
+            Form2 form2 = new Form2();
+            form2.ShowDialog(); //Блокирует Form1, пока открыта Form2
+
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            GlobalData.LoadData();
+            // Заполняет список на форме загруженными блюдами
+            foreach (var d in GlobalData.Dishes)
+                lstDishes.Items.Add($"{d.Name} - {d.Price} руб.");
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            GlobalData.SaveData();
         }
     }
 }

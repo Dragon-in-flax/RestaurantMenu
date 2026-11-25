@@ -1,0 +1,95 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO; //Работа с файлами
+using System.Windows.Forms;
+using System.Linq;
+using System.Net.NetworkInformation;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace RestaurantMenu
+{   //Хранилище данных
+    public class GlobalData
+    {
+        public static List<Dish> Dishes = new List<Dish>();
+        public static List<Employee> Employees = new List<Employee>();
+
+        //Издатели (Наблюдаемые)
+        public static MenuPublisher MenuPub = new MenuPublisher();
+        public static HRPublisher HrPub = new HRPublisher();
+
+        private static string _menuFile = Path.Combine(Application.StartupPath, "menu_data.txt");
+        private static string _employeesFile = Path.Combine(Application.StartupPath, "employees_data.txt");
+
+        //СОХРАНЕНИЕ
+        public static void SaveData()
+        {
+            // Сохраняет меню (Название;Категория;Состав;Цена)
+            List<string> menuLines = new List<string>();
+            foreach (var d in Dishes) menuLines.Add($"{d.Name};{d.Category};{d.Composition};{d.Price}");
+            File.WriteAllLines(_menuFile, menuLines);
+
+            // Сохраняет сотрудников (Имя;Роль;ПодписанНаМеню;ПодписанНаКадры)
+            List<string> empLines = new List<string>();
+            foreach (var e in Employees)
+            {
+                string historyStr = string.Join("||", e.History);
+                empLines.Add($"{e.Name};{e.Role};{e.IsSubscribedToMenu};{e.IsSubscribedToHR};{historyStr}");
+            }
+
+            File.WriteAllLines(_employeesFile, empLines);
+        }
+
+        //ЗАГРУЗКА
+        public static void LoadData()
+        {
+            Dishes.Clear();
+            Employees.Clear();
+            MenuPub = new MenuPublisher(); // Очищаем издателей при загрузке
+            HrPub = new HRPublisher();
+
+            // Загружает меню
+            if (File.Exists(_menuFile))
+            {
+                string[] lines = File.ReadAllLines(_menuFile);
+                foreach (string line in lines)
+                {
+                    string[] parts = line.Split(';');
+                    if (parts.Length == 4)
+                    {
+                        Dishes.Add(new Dish(parts[0], parts[1], parts[2], decimal.Parse(parts[3])));
+                    }
+                }
+            }
+
+            // Загружает сотрудников
+            if (File.Exists(_employeesFile))
+            {
+                string[] lines = File.ReadAllLines(_employeesFile);
+                foreach (string line in lines)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue; // Пропускаем пустые строки
+                    string[] parts = line.Split(';');
+                    if (parts.Length >= 4)
+                    {
+                        try // Добавляем try-catch на случай битых данных
+                        {
+                            Employee emp = new Employee(parts[0], parts[1]);
+                            emp.IsSubscribedToMenu = bool.Parse(parts[2]);
+                            emp.IsSubscribedToHR = bool.Parse(parts[3]);
+
+                            if (parts.Length == 5 && !string.IsNullOrEmpty(parts[4]))
+                            {
+                                emp.History.AddRange(parts[4].Split(new string[] { "||" }, StringSplitOptions.None));
+                            }
+                            Employees.Add(emp);
+                            if (emp.IsSubscribedToMenu) MenuPub.Subscribe(emp);
+                            if (emp.IsSubscribedToHR) HrPub.Subscribe(emp);
+                        }
+                        catch { /* Если строка битая - пропускаем её */ }
+                    }
+                }
+            }
+        }
+    }
+}

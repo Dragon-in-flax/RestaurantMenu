@@ -44,6 +44,7 @@
             this.cmbFormat = new System.Windows.Forms.ComboBox();
             this.textBox = new System.Windows.Forms.TextBox();
             this.pictureBox = new System.Windows.Forms.PictureBox();
+            this.btnOpenSubscribers = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             this.SuspendLayout();
             // 
@@ -203,11 +204,25 @@
             this.pictureBox.TabIndex = 14;
             this.pictureBox.TabStop = false;
             // 
+            // btnOpenSubscribers
+            // 
+            this.btnOpenSubscribers.BackColor = System.Drawing.Color.PeachPuff;
+            this.btnOpenSubscribers.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOpenSubscribers.ForeColor = System.Drawing.Color.Brown;
+            this.btnOpenSubscribers.Location = new System.Drawing.Point(804, 199);
+            this.btnOpenSubscribers.Name = "btnOpenSubscribers";
+            this.btnOpenSubscribers.Size = new System.Drawing.Size(395, 59);
+            this.btnOpenSubscribers.TabIndex = 15;
+            this.btnOpenSubscribers.Text = "Управление подписчиками";
+            this.btnOpenSubscribers.UseVisualStyleBackColor = false;
+            this.btnOpenSubscribers.Click += new System.EventHandler(this.btnOpenSubscribers_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1228, 761);
+            this.ClientSize = new System.Drawing.Size(1228, 764);
+            this.Controls.Add(this.btnOpenSubscribers);
             this.Controls.Add(this.pictureBox);
             this.Controls.Add(this.textBox);
             this.Controls.Add(this.cmbFormat);
@@ -225,6 +240,8 @@
             this.Controls.Add(this.txtOutput);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
+            this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -248,6 +265,7 @@
         private System.Windows.Forms.ComboBox cmbFormat;
         private System.Windows.Forms.TextBox textBox;
         private System.Windows.Forms.PictureBox pictureBox;
+        private System.Windows.Forms.Button btnOpenSubscribers;
     }
 }
 
