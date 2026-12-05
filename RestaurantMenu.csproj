@@ -81,6 +81,7 @@
     </Compile>
     <Compile Include="RecipeItem.cs" />
     <Compile Include="StockBalance.cs" />
+    <Compile Include="StockMovement.cs" />
     <Compile Include="TextStrategy.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>

@@ -14,6 +14,13 @@ namespace RestaurantMenu
         public static List<Dish> Dishes = new List<Dish>();
         public static List<Employee> Employees = new List<Employee>();
 
+        // Ингредиенты
+        public static List<Ingredient> Ingredients = new List<Ingredient>();
+        // Остатки ингредиентов на складе
+        public static List<StockBalance> StockBalances = new List<StockBalance>();
+        // История складских операций
+        public static List<StockMovement> StockMovements = new List<StockMovement>();
+
         public static List<Category> Categories = new List<Category>
         {
             new Category(1, "Горячие блюда", "Основные горячие блюда"),
@@ -26,6 +33,96 @@ namespace RestaurantMenu
         //Издатели (Наблюдаемые)
         public static MenuPublisher MenuPub = new MenuPublisher();
         public static HRPublisher HrPub = new HRPublisher();
+
+        //Ищет складской остаток ингредиента
+        public static StockBalance GetStockBalance(Ingredient ingredient)
+        {
+            if (ingredient == null)
+                throw new System.ArgumentNullException(nameof(ingredient));
+
+            foreach (StockBalance balance in StockBalances)
+            {
+                if (balance.Ingredient == ingredient)
+                    return balance;
+            }
+
+            throw new System.InvalidOperationException(
+                "Для этого ингредиента не найден складской остаток.");
+        }
+
+        //Поступление ингредиента на склад
+        public static void RegisterStockReceipt(
+            Ingredient ingredient,
+            decimal quantityGrams,
+            string description)
+        {
+            StockBalance balance = GetStockBalance(ingredient);
+
+            balance.AddStock(quantityGrams);
+
+            StockMovement movement = new StockMovement(
+                GetNextStockMovementId(),
+                ingredient,
+                quantityGrams,
+                StockMovementType.Receipt,
+                description);
+
+            StockMovements.Add(movement);
+        }
+
+        //Списание
+        public static void RegisterStockWriteOff(
+            Ingredient ingredient,
+            decimal quantityGrams,
+            string description)
+        {
+            StockBalance balance = GetStockBalance(ingredient);
+
+            balance.WriteOff(quantityGrams);
+
+            StockMovement movement = new StockMovement(
+                GetNextStockMovementId(),
+                ingredient,
+                quantityGrams,
+                StockMovementType.WriteOff,
+                description);
+
+            StockMovements.Add(movement);
+        }
+
+        //Регистрация расхода
+        public static void RegisterStockConsumption(
+            Ingredient ingredient,
+            decimal quantityGrams,
+            string description)
+        {
+            StockBalance balance = GetStockBalance(ingredient);
+
+            balance.ConsumeReserved(quantityGrams);
+
+            StockMovement movement = new StockMovement(
+                GetNextStockMovementId(),
+                ingredient,
+                quantityGrams,
+                StockMovementType.Consumption,
+                description);
+
+            StockMovements.Add(movement);
+        }
+
+        //Генерация идентификаторов операций
+        private static int GetNextStockMovementId()
+        {
+            int maxId = 0;
+
+            foreach (StockMovement movement in StockMovements)
+            {
+                if (movement.Id > maxId)
+                    maxId = movement.Id;
+            }
+
+            return maxId + 1;
+        }
 
         private static string _menuFile = Path.Combine(Application.StartupPath, "menu_data.txt");
         private static string _employeesFile = Path.Combine(Application.StartupPath, "employees_data.txt");
