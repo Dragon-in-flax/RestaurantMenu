@@ -67,6 +67,7 @@
     <Compile Include="HRPublisher.cs" />
     <Compile Include="HtmlStrategy.cs" />
     <Compile Include="IFormatStrategy.cs" />
+    <Compile Include="Ingredient.cs" />
     <Compile Include="IObservable.cs" />
     <Compile Include="ISubscriber.cs" />
     <Compile Include="JsonStrategy.cs" />
