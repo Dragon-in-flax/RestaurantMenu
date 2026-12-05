@@ -50,6 +50,51 @@ namespace RestaurantMenu
                 "Для этого ингредиента не найден складской остаток.");
         }
 
+        //Одновременное добавление ингредиента в Ингредиенты и добавление на склад, как возможная пзиция
+        public static void RegisterIngredient(
+            string name,
+            decimal purchasePricePerKg)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Укажите название ингредиента.");
+
+            if (purchasePricePerKg < 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(purchasePricePerKg),
+                    "Закупочная цена не может быть отрицательной.");
+
+            // Проверяет, существует ли ингредиент с таким названием
+            foreach (Ingredient ingredient in Ingredients)
+            {
+                if (ingredient.Name.Equals(
+                    name.Trim(),
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new InvalidOperationException(
+                        "Ингредиент с таким названием уже существует.");
+                }
+            }
+
+            // Определяет следующий идентификатор
+            int nextId = 1;
+
+            foreach (Ingredient ingredient in Ingredients)
+            {
+                if (ingredient.Id >= nextId)
+                    nextId = ingredient.Id + 1;
+            }
+
+            // Создаёт ингредиент
+            Ingredient newIngredient = new Ingredient(
+                nextId,
+                name.Trim(),
+                purchasePricePerKg);
+
+            // Добавляет ингредиент и создаём для него складской остаток
+            Ingredients.Add(newIngredient);
+            StockBalances.Add(new StockBalance(newIngredient));
+        }
+
         //Поступление ингредиента на склад
         public static void RegisterStockReceipt(
             Ingredient ingredient,
