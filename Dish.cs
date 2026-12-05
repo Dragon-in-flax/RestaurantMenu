@@ -15,6 +15,23 @@ namespace RestaurantMenu
 
         public List<RecipeItem> RecipeItems { get; set; } //Список ингредиентов в рецепте
 
+        // Себестоимость блюда на основе его рецепта
+        public decimal CostPrice
+        {
+            get
+            {
+                decimal total = 0;
+
+                foreach (RecipeItem item in RecipeItems)
+                {
+                    total += item.QuantityGrams / 1000m
+                             * item.Ingredient.PurchasePricePerKg;
+                }
+
+                return total;
+            }
+        }
+
         public Dish(string name, Category category, string composition, decimal price)
         {
             Name = name;
