@@ -37,7 +37,6 @@
             this.button3 = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.txtName = new System.Windows.Forms.TextBox();
-            this.txtCategory = new System.Windows.Forms.TextBox();
             this.txtComposition = new System.Windows.Forms.TextBox();
             this.txtPrice = new System.Windows.Forms.TextBox();
             this.lstDishes = new System.Windows.Forms.ListBox();
@@ -45,6 +44,7 @@
             this.textBox = new System.Windows.Forms.TextBox();
             this.pictureBox = new System.Windows.Forms.PictureBox();
             this.btnOpenSubscribers = new System.Windows.Forms.Button();
+            this.cmbCategory = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             this.SuspendLayout();
             // 
@@ -135,15 +135,6 @@
             this.txtName.Size = new System.Drawing.Size(417, 41);
             this.txtName.TabIndex = 7;
             // 
-            // txtCategory
-            // 
-            this.txtCategory.BackColor = System.Drawing.Color.SandyBrown;
-            this.txtCategory.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCategory.Location = new System.Drawing.Point(20, 474);
-            this.txtCategory.Name = "txtCategory";
-            this.txtCategory.Size = new System.Drawing.Size(417, 41);
-            this.txtCategory.TabIndex = 8;
-            // 
             // txtComposition
             // 
             this.txtComposition.BackColor = System.Drawing.Color.SandyBrown;
@@ -217,11 +208,23 @@
             this.btnOpenSubscribers.UseVisualStyleBackColor = false;
             this.btnOpenSubscribers.Click += new System.EventHandler(this.btnOpenSubscribers_Click);
             // 
+            // cmbCategory
+            // 
+            this.cmbCategory.BackColor = System.Drawing.Color.SandyBrown;
+            this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCategory.Font = new System.Drawing.Font("Greengoth", 16F);
+            this.cmbCategory.FormattingEnabled = true;
+            this.cmbCategory.Location = new System.Drawing.Point(20, 474);
+            this.cmbCategory.Name = "cmbCategory";
+            this.cmbCategory.Size = new System.Drawing.Size(417, 44);
+            this.cmbCategory.TabIndex = 16;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1228, 764);
+            this.Controls.Add(this.cmbCategory);
             this.Controls.Add(this.btnOpenSubscribers);
             this.Controls.Add(this.pictureBox);
             this.Controls.Add(this.textBox);
@@ -229,7 +232,6 @@
             this.Controls.Add(this.lstDishes);
             this.Controls.Add(this.txtPrice);
             this.Controls.Add(this.txtComposition);
-            this.Controls.Add(this.txtCategory);
             this.Controls.Add(this.txtName);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.button3);
@@ -258,7 +260,6 @@
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox txtName;
-        private System.Windows.Forms.TextBox txtCategory;
         private System.Windows.Forms.TextBox txtComposition;
         private System.Windows.Forms.TextBox txtPrice;
         private System.Windows.Forms.ListBox lstDishes;
@@ -266,6 +267,7 @@
         private System.Windows.Forms.TextBox textBox;
         private System.Windows.Forms.PictureBox pictureBox;
         private System.Windows.Forms.Button btnOpenSubscribers;
+        private System.Windows.Forms.ComboBox cmbCategory;
     }
 }
 

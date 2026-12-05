@@ -20,7 +20,7 @@ namespace RestaurantMenu
 
                 //Экранирование символов
                 string safeName = EscapeJson(dish.Name);
-                string safeCategory = EscapeJson(dish.Category);
+                string safeCategory = EscapeJson(dish.Category.Name);
                 string safeComposition = EscapeJson(dish.Composition);
 
                 sb.AppendLine("  {");

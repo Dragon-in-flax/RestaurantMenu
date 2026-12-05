@@ -26,7 +26,7 @@ namespace RestaurantMenu
             {
                 //Экранирование символов
                 string safeName = EscapeHtml(dish.Name);
-                string safeCategory = EscapeHtml(dish.Category);
+                string safeCategory = EscapeHtml(dish.Category.Name);
                 string safeComposition = EscapeHtml(dish.Composition);
 
                 //Каждая запись заканчивается тегом <br>

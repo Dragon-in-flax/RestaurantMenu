@@ -27,6 +27,10 @@ namespace RestaurantMenu
             cmbFormat.Items.Add("HTML");
             cmbFormat.Items.Add("JSON");
             cmbFormat.SelectedIndex = 0; //Обычный теуст по умолчанию
+
+            cmbCategory.DataSource = GlobalData.Categories; //Источник данных для списка
+            cmbCategory.DisplayMember = "Name"; //Указывает какое свойство объекта показывать пользователю
+            cmbCategory.SelectedIndex = -1; //При запуске не выбрано категории
         }
 
         private void btnGenerate_Click(object sender, EventArgs e)
@@ -59,7 +63,13 @@ namespace RestaurantMenu
         private void btnAdd_Click(object sender, EventArgs e)
         {
             string name = txtName.Text.Trim(); // Trim удаляет лишние пробелы в начале и конце текста
-            string category = txtCategory.Text.Trim();
+            //string category = txtCategory.Text.Trim();
+            Category category= cmbCategory.SelectedItem as Category; //SelectedItem возвращает выбранный элемент списка
+            if (category == null)
+            {
+                MessageBox.Show("Выдерите категорию блюда!");
+                return;
+            }
             string composition = txtComposition.Text.Trim();
             string priceText = txtPrice.Text.Trim();
 
@@ -84,7 +94,7 @@ namespace RestaurantMenu
 
             //Очищает поля ввода
             txtName.Clear();
-            txtCategory.Clear();
+            cmbCategory.SelectedIndex = -1;
             txtComposition.Clear();
             txtPrice.Clear();
 

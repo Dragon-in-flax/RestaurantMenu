@@ -66,7 +66,17 @@ namespace RestaurantMenu
                     string[] parts = line.Split(';');
                     if (parts.Length == 4)
                     {
-                        Dishes.Add(new Dish(parts[0], parts[1], parts[2], decimal.Parse(parts[3])));
+                        //Dishes.Add(new Dish(parts[0], parts[1], parts[2], decimal.Parse(parts[3])));
+                        Category category = Categories.Find(c => c.Name == parts[1]);
+                        if (category == null)
+                        {
+                            int nextId = Categories.Count > 0
+                                ? Categories.Max(c => c.Id) + 1 : 1;
+                            category = new Category(nextId, parts[1], "Импортировано из старого меню");
+                            Categories.Add(category);
+                        }
+
+                        Dishes.Add(new Dish(parts[0], category, parts[2], decimal.Parse(parts[3])));
                     }
                 }
             }
