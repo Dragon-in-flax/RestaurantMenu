@@ -13,12 +13,16 @@ namespace RestaurantMenu
         public string Composition { get; set; }
         public decimal Price { get; set; }
 
+        public List<RecipeItem> RecipeItems { get; set; } //Список ингредиентов в рецепте
+
         public Dish(string name, Category category, string composition, decimal price)
         {
             Name = name;
             Category = category;
             Composition = composition;
             Price = price;
+            //Пустой список ингредиентов рецепта при создании блюда
+            RecipeItems = new List<RecipeItem>();
         }
     }
 }
