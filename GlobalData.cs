@@ -14,6 +14,15 @@ namespace RestaurantMenu
         public static List<Dish> Dishes = new List<Dish>();
         public static List<Employee> Employees = new List<Employee>();
 
+        public static List<Category> Categories = new List<Category>
+        {
+            new Category(1, "Горячие блюда", "Основные горячие блюда"),
+            new Category(2, "Салаты", "Холодные блюда и салаты"),
+            new Category(3, "Закуски", "Лёгкие закуски"),
+            new Category(4, "Десерты", "Сладкие блюда и выпечка"),
+            new Category(5, "Напитки", "Холодные и горячие напитки")
+        };
+
         //Издатели (Наблюдаемые)
         public static MenuPublisher MenuPub = new MenuPublisher();
         public static HRPublisher HrPub = new HRPublisher();
