@@ -71,6 +71,7 @@
     <Compile Include="IObservable.cs" />
     <Compile Include="ISubscriber.cs" />
     <Compile Include="JsonStrategy.cs" />
+    <Compile Include="MenuController.cs" />
     <Compile Include="MenuPublisher.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
