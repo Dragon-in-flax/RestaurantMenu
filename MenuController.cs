@@ -77,6 +77,65 @@ namespace RestaurantMenu
             return true;
         }
 
+
+        public bool TryUpdateDish(
+            Dish dish,
+            string name,
+            Category category,
+            string composition,
+            string priceText,
+            out string errorMessage)
+        {
+            errorMessage = null;
+
+            // Проверяет существование блюда
+            if (dish == null || !GlobalData.Dishes.Contains(dish))
+            {
+                errorMessage = "Блюдо не найдено в меню!";
+                return false;
+            }
+
+            // Проверяет название
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                errorMessage = "Введите название блюда!";
+                return false;
+            }
+
+            // Проверяет категорию
+            if (category == null)
+            {
+                errorMessage = "Выберите категорию!";
+                return false;
+            }
+
+            // Проверяет цену
+            if (!decimal.TryParse(priceText, out decimal price))
+            {
+                errorMessage = "Цена должна быть числом!";
+                return false;
+            }
+
+            if (price < 0)
+            {
+                errorMessage = "Цена не может быть отрицательной!";
+                return false;
+            }
+
+            // Изменяет существующий объект
+            dish.Name = name.Trim();
+            dish.Category = category;
+            dish.Composition = composition?.Trim() ?? "";
+            dish.Price = price;
+
+            // Уведомляет подписчиков
+            GlobalData.MenuPub.Notify(
+                $"Блюдо '{dish.Name}' изменено. Новая цена: {dish.Price} руб.");
+
+            return true;
+        }
+
+
         public bool TryDeleteDish(Dish dish, out string errorMessage)
         {
             errorMessage = null;

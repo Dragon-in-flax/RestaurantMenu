@@ -31,6 +31,7 @@
             this.lstDishes = new System.Windows.Forms.ListBox();
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
+            this.btnEdit = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // lstDishes
@@ -66,11 +67,24 @@
             this.btnClose.Text = "Закрыть";
             this.btnClose.UseVisualStyleBackColor = false;
             // 
+            // btnEdit
+            // 
+            this.btnEdit.BackColor = System.Drawing.Color.Brown;
+            this.btnEdit.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEdit.ForeColor = System.Drawing.Color.LemonChiffon;
+            this.btnEdit.Location = new System.Drawing.Point(357, 564);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(281, 59);
+            this.btnEdit.TabIndex = 32;
+            this.btnEdit.Text = "Редактировать блюдо";
+            this.btnEdit.UseVisualStyleBackColor = false;
+            // 
             // FormMenuManagement
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1228, 764);
+            this.Controls.Add(this.btnEdit);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnDelete);
             this.Controls.Add(this.lstDishes);
@@ -85,5 +99,6 @@
         private System.Windows.Forms.ListBox lstDishes;
         private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnEdit;
     }
 }

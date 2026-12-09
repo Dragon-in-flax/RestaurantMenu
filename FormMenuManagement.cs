@@ -19,6 +19,7 @@ namespace RestaurantMenu
 
             btnDelete.Click += btnDelete_Click;
             btnClose.Click += btnClose_Click;
+            btnEdit.Click += btnEdit_Click;
 
             RefreshDishList();
 
@@ -68,6 +69,32 @@ namespace RestaurantMenu
 
             MessageBox.Show("Блюдо удалено!");
         }
+
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            // Получает выбранное блюдо
+            Dish selectedDish = lstDishes.SelectedItem as Dish;
+
+            if (selectedDish == null)
+            {
+                MessageBox.Show("Выберите блюдо для редактирования!");
+                return;
+            }
+
+            // Открывает форму редактирования
+            using (FormDishEdit form = new FormDishEdit(selectedDish))
+            {
+                DialogResult result = form.ShowDialog();
+
+                // Если изменения сохранены
+                if (result == DialogResult.OK)
+                {
+                    RefreshDishList();
+                }
+            }
+        }
+
 
         private void btnClose_Click(object sender, EventArgs e)
         {
