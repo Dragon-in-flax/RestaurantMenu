@@ -46,9 +46,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Category.cs" />
-    <Compile Include="Dish.cs" />
-    <Compile Include="Employee.cs" />
+    <Compile Include="Object\Category.cs" />
+    <Compile Include="Object\Dish.cs" />
+    <Compile Include="Object\Employee.cs" />
     <Compile Include="IExportStrategies_Subscriber.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
@@ -67,7 +67,7 @@
     <Compile Include="HRPublisher.cs" />
     <Compile Include="HtmlStrategy.cs" />
     <Compile Include="IFormatStrategy.cs" />
-    <Compile Include="Ingredient.cs" />
+    <Compile Include="Object\Ingredient.cs" />
     <Compile Include="IObservable.cs" />
     <Compile Include="ISubscriber.cs" />
     <Compile Include="JsonStrategy.cs" />
@@ -80,9 +80,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="RecipeItem.cs" />
-    <Compile Include="StockBalance.cs" />
-    <Compile Include="StockMovement.cs" />
+    <Compile Include="Object\RecipeItem.cs" />
+    <Compile Include="Stock\StockBalance.cs" />
+    <Compile Include="Stock\StockMovement.cs" />
     <Compile Include="TextStrategy.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>

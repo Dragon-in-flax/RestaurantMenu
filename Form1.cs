@@ -12,9 +12,8 @@ namespace RestaurantMenu
 {
     public partial class Form1 : Form
     {
-        //Список блюд
-        //private List<Dish> _dishes = new List<Dish>();
-        //Переключатель стратегии
+        private MenuController _menuController = new MenuController();
+        
         private FormatterContext _formatter = new FormatterContext();
         //Издатель (Наблюдаемый)
         //public MenuPublisher _publisher = new MenuPublisher();
@@ -62,48 +61,45 @@ namespace RestaurantMenu
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            string name = txtName.Text.Trim(); // Trim удаляет лишние пробелы в начале и конце текста
-            //string category = txtCategory.Text.Trim();
-            Category category= cmbCategory.SelectedItem as Category; //SelectedItem возвращает выбранный элемент списка
-            if (category == null)
+            // Получает данные из полей формы
+            string name = txtName.Text;
+            Category category = cmbCategory.SelectedItem as Category;
+            string composition = txtComposition.Text;
+            string priceText = txtPrice.Text;
+
+            // Передаёт данные контроллеру
+            bool success = _menuController.TryAddDish(
+                name,
+                category,
+                composition,
+                priceText,
+                out Dish newDish,
+                out string errorMessage);
+
+            // Если контроллер обнаружил ошибку
+            if (!success)
             {
-                MessageBox.Show("Выдерите категорию блюда!");
+                MessageBox.Show(
+                    errorMessage,
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
-            string composition = txtComposition.Text.Trim();
-            string priceText = txtPrice.Text.Trim();
 
-            if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(priceText))
-            {
-                MessageBox.Show("Необходимо ввести название и цену!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+            // Отображает добавленное блюдо
+            lstDishes.Items.Add(
+                $"{newDish.Name} – {newDish.Price} руб.");
 
-            if (!decimal.TryParse(priceText, out decimal price))
-            {
-                MessageBox.Show("Цена должна быть числом (например: 450,50)!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            //Создает новое блюдо
-            Dish newDish = new Dish(name, category, composition, price);
-            GlobalData.Dishes.Add(newDish); // Добавляет в глобальный список
-
-            //Отображение в реальном времени в ListBox
-            lstDishes.Items.Add($"{name} – {price} руб.");
-
-            //Очищает поля ввода
+            // Очищает поля ввода
             txtName.Clear();
             cmbCategory.SelectedIndex = -1;
             txtComposition.Clear();
             txtPrice.Clear();
 
-            // ФОРМИРУЕТ СОБЫТИЕ И РАССЫЛАЕМ ЕГО!
-            string notificationMessage = $"Добавлено новое блюдо: '{name}' | Категория: {category} | Цена: {price} руб.";
-
-            GlobalData.MenuPub.Notify(notificationMessage);
-
-            MessageBox.Show("Блюдо добавлено, уведомления разосланы подписчикам меню!");
+            MessageBox.Show(
+                "Блюдо добавлено, уведомления разосланы подписчикам меню!");
         }
 
         private void btnOpenSubscribers_Click(object sender, EventArgs e)
@@ -116,10 +112,15 @@ namespace RestaurantMenu
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            GlobalData.LoadData();
-            // Заполняет список на форме загруженными блюдами
-            foreach (var d in GlobalData.Dishes)
-                lstDishes.Items.Add($"{d.Name} - {d.Price} руб.");
+            // Загружает данные
+            GlobalData.LoadData(); //пока остается для других данных
+
+            // Получает блюда через контроллер
+            foreach (Dish dish in _menuController.GetAllDishes())
+            {
+                lstDishes.Items.Add(
+                    $"{dish.Name} – {dish.Price} руб.");
+            }
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)

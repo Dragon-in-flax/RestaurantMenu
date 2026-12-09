@@ -19,6 +19,8 @@ namespace RestaurantMenu
             createdDish = null;
             errorMessage = null;
 
+
+
             // Проверяет название
             if (string.IsNullOrWhiteSpace(name))
             {
@@ -73,6 +75,37 @@ namespace RestaurantMenu
             createdDish = newDish;
 
             return true;
+        }
+
+        public bool TryDeleteDish(Dish dish, out string errorMessage)
+        {
+            errorMessage = null;
+
+            if (dish == null)
+            {
+                errorMessage = "Выберите блюдо для удаления!";
+                return false;
+            }
+
+            if (!GlobalData.Dishes.Contains(dish)) //проверяет, есть ли именно этот объект в коллекции
+            {
+                errorMessage = "Это блюдо не найдено в меню!";
+                return false;
+            }
+
+            GlobalData.Dishes.Remove(dish);
+
+            GlobalData.MenuPub.Notify(
+                $"Блюдо '{dish.Name}' удалено из меню.");
+
+            return true;
+        }
+
+        //IEnumerable позволяет перебирать коллекцию,
+        //не предоставляя вызывающему коду интерфейс для добавления и удаления элементов.
+        public IEnumerable<Dish> GetAllDishes()
+        {
+            return GlobalData.Dishes; //Загрузка данных
         }
     }
 }
