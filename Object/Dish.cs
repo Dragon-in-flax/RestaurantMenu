@@ -41,5 +41,10 @@ namespace RestaurantMenu
             //Пустой список ингредиентов рецепта при создании блюда
             RecipeItems = new List<RecipeItem>();
         }
+
+        public override string ToString()
+        {
+            return $"{Name} – {Price} руб. ({Category.Name})";
+        }
     }
 }

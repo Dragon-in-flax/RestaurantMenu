@@ -45,6 +45,7 @@
             this.pictureBox = new System.Windows.Forms.PictureBox();
             this.btnOpenSubscribers = new System.Windows.Forms.Button();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
+            this.btnManageMenu = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             this.SuspendLayout();
             // 
@@ -219,11 +220,25 @@
             this.cmbCategory.Size = new System.Drawing.Size(417, 44);
             this.cmbCategory.TabIndex = 16;
             // 
+            // btnManageMenu
+            // 
+            this.btnManageMenu.BackColor = System.Drawing.Color.PeachPuff;
+            this.btnManageMenu.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnManageMenu.ForeColor = System.Drawing.Color.Brown;
+            this.btnManageMenu.Location = new System.Drawing.Point(804, 281);
+            this.btnManageMenu.Name = "btnManageMenu";
+            this.btnManageMenu.Size = new System.Drawing.Size(395, 59);
+            this.btnManageMenu.TabIndex = 17;
+            this.btnManageMenu.Text = "Управление меню";
+            this.btnManageMenu.UseVisualStyleBackColor = false;
+            this.btnManageMenu.Click += new System.EventHandler(this.btnManageMenu_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1228, 764);
+            this.Controls.Add(this.btnManageMenu);
             this.Controls.Add(this.cmbCategory);
             this.Controls.Add(this.btnOpenSubscribers);
             this.Controls.Add(this.pictureBox);
@@ -268,6 +283,7 @@
         private System.Windows.Forms.PictureBox pictureBox;
         private System.Windows.Forms.Button btnOpenSubscribers;
         private System.Windows.Forms.ComboBox cmbCategory;
+        private System.Windows.Forms.Button btnManageMenu;
     }
 }
 

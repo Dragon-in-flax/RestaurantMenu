@@ -46,6 +46,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FormMenuManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormMenuManagement.Designer.cs">
+      <DependentUpon>FormMenuManagement.cs</DependentUpon>
+    </Compile>
     <Compile Include="Object\Category.cs" />
     <Compile Include="Object\Dish.cs" />
     <Compile Include="Object\Employee.cs" />
@@ -89,6 +95,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Form2.resx">
       <DependentUpon>Form2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormMenuManagement.resx">
+      <DependentUpon>FormMenuManagement.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

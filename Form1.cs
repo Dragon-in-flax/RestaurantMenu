@@ -102,6 +102,20 @@ namespace RestaurantMenu
                 "Блюдо добавлено, уведомления разосланы подписчикам меню!");
         }
 
+        private void btnManageMenu_Click(object sender, EventArgs e)
+        {
+            FormMenuManagement form = new FormMenuManagement();
+            form.ShowDialog();
+
+            lstDishes.Items.Clear();
+
+            foreach (Dish dish in GlobalData.Dishes)
+            {
+                lstDishes.Items.Add(
+                    $"{dish.Name} – {dish.Price} руб.");
+            }
+        }
+
         private void btnOpenSubscribers_Click(object sender, EventArgs e)
         {
             //Создает вторую форму и передает туда Издателя и подписчиков
@@ -127,5 +141,7 @@ namespace RestaurantMenu
         {
             GlobalData.SaveData();
         }
+
+        
     }
 }
