@@ -34,7 +34,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.button3 = new System.Windows.Forms.Button();
+            this.btnManageIngredients = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.txtName = new System.Windows.Forms.TextBox();
             this.txtComposition = new System.Windows.Forms.TextBox();
@@ -113,21 +113,22 @@
             this.label3.TabIndex = 4;
             this.label3.Text = "Состав";
             // 
-            // button3
+            // btnManageIngredients
             // 
-            this.button3.BackColor = System.Drawing.Color.PeachPuff;
-            this.button3.FlatAppearance.BorderSize = 0;
-            this.button3.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gold;
-            this.button3.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gold;
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button3.ForeColor = System.Drawing.Color.Brown;
-            this.button3.Location = new System.Drawing.Point(804, 96);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(395, 85);
-            this.button3.TabIndex = 5;
-            this.button3.Text = "Добавить ингредиенты\r\n(пока недоступно)";
-            this.button3.UseVisualStyleBackColor = false;
+            this.btnManageIngredients.BackColor = System.Drawing.Color.PeachPuff;
+            this.btnManageIngredients.FlatAppearance.BorderSize = 0;
+            this.btnManageIngredients.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gold;
+            this.btnManageIngredients.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gold;
+            this.btnManageIngredients.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnManageIngredients.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnManageIngredients.ForeColor = System.Drawing.Color.Brown;
+            this.btnManageIngredients.Location = new System.Drawing.Point(804, 103);
+            this.btnManageIngredients.Name = "btnManageIngredients";
+            this.btnManageIngredients.Size = new System.Drawing.Size(395, 59);
+            this.btnManageIngredients.TabIndex = 5;
+            this.btnManageIngredients.Text = "Ингредиенты";
+            this.btnManageIngredients.UseVisualStyleBackColor = false;
+            this.btnManageIngredients.Click += new System.EventHandler(this.btnManageIngredients_Click);
             // 
             // label4
             // 
@@ -221,7 +222,7 @@
             this.btnOpenSubscribers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOpenSubscribers.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnOpenSubscribers.ForeColor = System.Drawing.Color.Brown;
-            this.btnOpenSubscribers.Location = new System.Drawing.Point(804, 199);
+            this.btnOpenSubscribers.Location = new System.Drawing.Point(804, 190);
             this.btnOpenSubscribers.Name = "btnOpenSubscribers";
             this.btnOpenSubscribers.Size = new System.Drawing.Size(395, 59);
             this.btnOpenSubscribers.TabIndex = 15;
@@ -250,7 +251,7 @@
             this.btnManageMenu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnManageMenu.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnManageMenu.ForeColor = System.Drawing.Color.Brown;
-            this.btnManageMenu.Location = new System.Drawing.Point(804, 281);
+            this.btnManageMenu.Location = new System.Drawing.Point(804, 272);
             this.btnManageMenu.Name = "btnManageMenu";
             this.btnManageMenu.Size = new System.Drawing.Size(395, 59);
             this.btnManageMenu.TabIndex = 17;
@@ -274,7 +275,7 @@
             this.Controls.Add(this.txtComposition);
             this.Controls.Add(this.txtName);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.button3);
+            this.Controls.Add(this.btnManageIngredients);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
@@ -297,7 +298,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Button btnManageIngredients;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox txtName;
         private System.Windows.Forms.TextBox txtComposition;

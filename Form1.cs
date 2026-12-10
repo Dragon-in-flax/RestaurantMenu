@@ -144,5 +144,14 @@ namespace RestaurantMenu
                     $"{dish.Name} – {dish.Price} руб.");
             }
         }
+
+        private void btnManageIngredients_Click(object sender, EventArgs e)
+        {
+            using (FormIngredientManagement form =
+        new FormIngredientManagement())
+            {
+                form.ShowDialog();
+            }
+        }
     }
 }
