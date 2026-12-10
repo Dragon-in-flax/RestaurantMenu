@@ -54,9 +54,9 @@
             // 
             this.lstIngredients.FormattingEnabled = true;
             this.lstIngredients.ItemHeight = 20;
-            this.lstIngredients.Location = new System.Drawing.Point(873, 12);
+            this.lstIngredients.Location = new System.Drawing.Point(903, 12);
             this.lstIngredients.Name = "lstIngredients";
-            this.lstIngredients.Size = new System.Drawing.Size(343, 484);
+            this.lstIngredients.Size = new System.Drawing.Size(313, 484);
             this.lstIngredients.TabIndex = 0;
             // 
             // dgvStock
@@ -70,7 +70,6 @@
             this.dgvStock.RowTemplate.Height = 28;
             this.dgvStock.Size = new System.Drawing.Size(600, 330);
             this.dgvStock.TabIndex = 1;
-            this.dgvStock.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvStock_CellContentClick);
             // 
             // dgvMovements
             // 
@@ -81,16 +80,15 @@
             this.dgvMovements.RowTemplate.Height = 28;
             this.dgvMovements.Size = new System.Drawing.Size(600, 330);
             this.dgvMovements.TabIndex = 2;
-            this.dgvMovements.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvMovements_CellContentClick);
             // 
             // txtIngredientName
             // 
             this.txtIngredientName.BackColor = System.Drawing.Color.SandyBrown;
             this.txtIngredientName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtIngredientName.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtIngredientName.Location = new System.Drawing.Point(616, 127);
+            this.txtIngredientName.Location = new System.Drawing.Point(616, 52);
             this.txtIngredientName.Name = "txtIngredientName";
-            this.txtIngredientName.Size = new System.Drawing.Size(251, 41);
+            this.txtIngredientName.Size = new System.Drawing.Size(281, 41);
             this.txtIngredientName.TabIndex = 8;
             // 
             // txtPurchasePrice
@@ -98,9 +96,9 @@
             this.txtPurchasePrice.BackColor = System.Drawing.Color.SandyBrown;
             this.txtPurchasePrice.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPurchasePrice.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPurchasePrice.Location = new System.Drawing.Point(616, 210);
+            this.txtPurchasePrice.Location = new System.Drawing.Point(616, 135);
             this.txtPurchasePrice.Name = "txtPurchasePrice";
-            this.txtPurchasePrice.Size = new System.Drawing.Size(251, 41);
+            this.txtPurchasePrice.Size = new System.Drawing.Size(281, 41);
             this.txtPurchasePrice.TabIndex = 9;
             // 
             // txtQuantity
@@ -108,9 +106,9 @@
             this.txtQuantity.BackColor = System.Drawing.Color.SandyBrown;
             this.txtQuantity.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtQuantity.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtQuantity.Location = new System.Drawing.Point(616, 293);
+            this.txtQuantity.Location = new System.Drawing.Point(616, 455);
             this.txtQuantity.Name = "txtQuantity";
-            this.txtQuantity.Size = new System.Drawing.Size(251, 41);
+            this.txtQuantity.Size = new System.Drawing.Size(281, 41);
             this.txtQuantity.TabIndex = 10;
             // 
             // txtDescription
@@ -118,16 +116,16 @@
             this.txtDescription.BackColor = System.Drawing.Color.SandyBrown;
             this.txtDescription.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtDescription.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDescription.Location = new System.Drawing.Point(616, 376);
+            this.txtDescription.Location = new System.Drawing.Point(616, 619);
             this.txtDescription.Name = "txtDescription";
-            this.txtDescription.Size = new System.Drawing.Size(251, 41);
+            this.txtDescription.Size = new System.Drawing.Size(281, 41);
             this.txtDescription.TabIndex = 11;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(610, 88);
+            this.label3.Location = new System.Drawing.Point(610, 13);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(260, 36);
             this.label3.TabIndex = 23;
@@ -137,7 +135,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(610, 171);
+            this.label4.Location = new System.Drawing.Point(610, 96);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(137, 36);
             this.label4.TabIndex = 24;
@@ -147,7 +145,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(610, 254);
+            this.label5.Location = new System.Drawing.Point(610, 416);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(261, 36);
             this.label5.TabIndex = 25;
@@ -157,11 +155,11 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(610, 337);
+            this.label6.Location = new System.Drawing.Point(616, 580);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(233, 36);
+            this.label6.Size = new System.Drawing.Size(307, 36);
             this.label6.TabIndex = 26;
-            this.label6.Text = "Описание операции:";
+            this.label6.Text = "Дополнительное описание:";
             // 
             // btnAddIngredient
             // 
@@ -171,7 +169,7 @@
             this.btnAddIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddIngredient.ForeColor = System.Drawing.Color.LemonChiffon;
-            this.btnAddIngredient.Location = new System.Drawing.Point(616, 502);
+            this.btnAddIngredient.Location = new System.Drawing.Point(616, 201);
             this.btnAddIngredient.Name = "btnAddIngredient";
             this.btnAddIngredient.Size = new System.Drawing.Size(281, 59);
             this.btnAddIngredient.TabIndex = 32;
@@ -186,7 +184,7 @@
             this.btnUpdateIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUpdateIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUpdateIngredient.ForeColor = System.Drawing.Color.LemonChiffon;
-            this.btnUpdateIngredient.Location = new System.Drawing.Point(935, 502);
+            this.btnUpdateIngredient.Location = new System.Drawing.Point(616, 314);
             this.btnUpdateIngredient.Name = "btnUpdateIngredient";
             this.btnUpdateIngredient.Size = new System.Drawing.Size(281, 59);
             this.btnUpdateIngredient.TabIndex = 33;
@@ -221,7 +219,7 @@
             this.btnReceipt.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReceipt.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReceipt.ForeColor = System.Drawing.Color.LemonChiffon;
-            this.btnReceipt.Location = new System.Drawing.Point(616, 602);
+            this.btnReceipt.Location = new System.Drawing.Point(616, 518);
             this.btnReceipt.Name = "btnReceipt";
             this.btnReceipt.Size = new System.Drawing.Size(281, 59);
             this.btnReceipt.TabIndex = 36;
@@ -236,7 +234,7 @@
             this.btnWriteOff.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnWriteOff.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnWriteOff.ForeColor = System.Drawing.Color.LemonChiffon;
-            this.btnWriteOff.Location = new System.Drawing.Point(935, 602);
+            this.btnWriteOff.Location = new System.Drawing.Point(935, 518);
             this.btnWriteOff.Name = "btnWriteOff";
             this.btnWriteOff.Size = new System.Drawing.Size(281, 59);
             this.btnWriteOff.TabIndex = 37;
