@@ -160,6 +160,26 @@ namespace RestaurantMenu
             return true;
         }
 
+        //Проверяет, есть ли блюда в меню
+        public bool HasDishes()
+        {
+            return GlobalData.Dishes.Count > 0;
+        }
+        //Предоставляет категорию из выпадающего списка
+        public IEnumerable<Category> GetAllCategories()
+        {
+            return GlobalData.Categories;
+        }
+        //Получать блюда определённой категории (будущий фильтр)
+        public IEnumerable<Dish> GetDishesByCategory(Category category)
+        {
+            if (category == null)
+                return GetAllDishes();
+
+            return GlobalData.Dishes.Where(
+                dish => dish.Category == category);
+        }
+
         //IEnumerable позволяет перебирать коллекцию,
         //не предоставляя вызывающему коду интерфейс для добавления и удаления элементов.
         public IEnumerable<Dish> GetAllDishes()

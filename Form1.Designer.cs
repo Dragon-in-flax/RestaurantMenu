@@ -52,6 +52,10 @@
             // txtOutput
             // 
             this.txtOutput.BackColor = System.Drawing.Color.PeachPuff;
+            this.txtOutput.FlatAppearance.BorderSize = 0;
+            this.txtOutput.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gold;
+            this.txtOutput.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gold;
+            this.txtOutput.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.txtOutput.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtOutput.ForeColor = System.Drawing.Color.Brown;
             this.txtOutput.Location = new System.Drawing.Point(804, 391);
@@ -65,6 +69,10 @@
             // btnAdd
             // 
             this.btnAdd.BackColor = System.Drawing.Color.PeachPuff;
+            this.btnAdd.FlatAppearance.BorderSize = 0;
+            this.btnAdd.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gold;
+            this.btnAdd.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gold;
+            this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAdd.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAdd.ForeColor = System.Drawing.Color.Brown;
             this.btnAdd.Location = new System.Drawing.Point(804, 21);
@@ -108,6 +116,10 @@
             // button3
             // 
             this.button3.BackColor = System.Drawing.Color.PeachPuff;
+            this.button3.FlatAppearance.BorderSize = 0;
+            this.button3.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gold;
+            this.button3.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gold;
+            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button3.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button3.ForeColor = System.Drawing.Color.Brown;
             this.button3.Location = new System.Drawing.Point(804, 96);
@@ -130,6 +142,7 @@
             // txtName
             // 
             this.txtName.BackColor = System.Drawing.Color.SandyBrown;
+            this.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtName.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtName.Location = new System.Drawing.Point(20, 391);
             this.txtName.Name = "txtName";
@@ -139,6 +152,7 @@
             // txtComposition
             // 
             this.txtComposition.BackColor = System.Drawing.Color.SandyBrown;
+            this.txtComposition.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtComposition.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtComposition.Location = new System.Drawing.Point(20, 557);
             this.txtComposition.Name = "txtComposition";
@@ -148,6 +162,7 @@
             // txtPrice
             // 
             this.txtPrice.BackColor = System.Drawing.Color.SandyBrown;
+            this.txtPrice.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPrice.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPrice.Location = new System.Drawing.Point(20, 640);
             this.txtPrice.Name = "txtPrice";
@@ -168,6 +183,7 @@
             // cmbFormat
             // 
             this.cmbFormat.BackColor = System.Drawing.Color.PeachPuff;
+            this.cmbFormat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cmbFormat.FormattingEnabled = true;
             this.cmbFormat.Location = new System.Drawing.Point(804, 456);
             this.cmbFormat.Name = "cmbFormat";
@@ -199,6 +215,10 @@
             // btnOpenSubscribers
             // 
             this.btnOpenSubscribers.BackColor = System.Drawing.Color.PeachPuff;
+            this.btnOpenSubscribers.FlatAppearance.BorderSize = 0;
+            this.btnOpenSubscribers.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gold;
+            this.btnOpenSubscribers.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gold;
+            this.btnOpenSubscribers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOpenSubscribers.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnOpenSubscribers.ForeColor = System.Drawing.Color.Brown;
             this.btnOpenSubscribers.Location = new System.Drawing.Point(804, 199);
@@ -213,6 +233,7 @@
             // 
             this.cmbCategory.BackColor = System.Drawing.Color.SandyBrown;
             this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cmbCategory.Font = new System.Drawing.Font("Greengoth", 16F);
             this.cmbCategory.FormattingEnabled = true;
             this.cmbCategory.Location = new System.Drawing.Point(20, 474);
@@ -223,6 +244,10 @@
             // btnManageMenu
             // 
             this.btnManageMenu.BackColor = System.Drawing.Color.PeachPuff;
+            this.btnManageMenu.FlatAppearance.BorderSize = 0;
+            this.btnManageMenu.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gold;
+            this.btnManageMenu.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gold;
+            this.btnManageMenu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnManageMenu.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnManageMenu.ForeColor = System.Drawing.Color.Brown;
             this.btnManageMenu.Location = new System.Drawing.Point(804, 281);

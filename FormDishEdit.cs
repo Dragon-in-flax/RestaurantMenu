@@ -23,7 +23,7 @@ namespace RestaurantMenu
             _menuController = new MenuController();
 
             // Заполняет категории
-            cmbCategory.DataSource = GlobalData.Categories;
+            cmbCategory.DataSource = _menuController.GetAllCategories();
             cmbCategory.DisplayMember = "Name";
 
             // Загружает данные блюда
@@ -58,11 +58,11 @@ namespace RestaurantMenu
                 return;
             }
 
-            MessageBox.Show(
+            /*MessageBox.Show(
                 "Блюдо успешно изменено!",
                 "Успех",
                 MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+                MessageBoxIcon.Information);*/
 
             DialogResult = DialogResult.OK;
             Close();

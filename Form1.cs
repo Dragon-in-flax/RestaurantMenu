@@ -27,14 +27,14 @@ namespace RestaurantMenu
             cmbFormat.Items.Add("JSON");
             cmbFormat.SelectedIndex = 0; //Обычный теуст по умолчанию
 
-            cmbCategory.DataSource = GlobalData.Categories; //Источник данных для списка
+            cmbCategory.DataSource = _menuController.GetAllCategories(); //Источник данных для списка
             cmbCategory.DisplayMember = "Name"; //Указывает какое свойство объекта показывать пользователю
             cmbCategory.SelectedIndex = -1; //При запуске не выбрано категории
         }
 
         private void btnGenerate_Click(object sender, EventArgs e)
         {
-            if (GlobalData.Dishes.Count == 0)
+            if (!_menuController.HasDishes())
             {
                 MessageBox.Show("Сначала добавьте хотя бы одно блюдо!", "Список пуст");
                 return;
@@ -54,8 +54,8 @@ namespace RestaurantMenu
                 _formatter.SetStrategy(new JsonStrategy());
             }
 
-                //Отправка данных в контекст стратегии
-                string result = _formatter.ExecuteFormatting(GlobalData.Dishes);
+            //Отправка данных в контекст стратегии
+            string result = _formatter.ExecuteFormatting(GlobalData.Dishes);
             textBox.Text = result; //вывод
         }
 
@@ -104,16 +104,12 @@ namespace RestaurantMenu
 
         private void btnManageMenu_Click(object sender, EventArgs e)
         {
-            FormMenuManagement form = new FormMenuManagement();
-            form.ShowDialog();
-
-            lstDishes.Items.Clear();
-
-            foreach (Dish dish in GlobalData.Dishes)
+            using (FormMenuManagement form = new FormMenuManagement())
             {
-                lstDishes.Items.Add(
-                    $"{dish.Name} – {dish.Price} руб.");
+                form.ShowDialog();
             }
+
+            RefreshDishList();
         }
 
         private void btnOpenSubscribers_Click(object sender, EventArgs e)
@@ -130,11 +126,7 @@ namespace RestaurantMenu
             GlobalData.LoadData(); //пока остается для других данных
 
             // Получает блюда через контроллер
-            foreach (Dish dish in _menuController.GetAllDishes())
-            {
-                lstDishes.Items.Add(
-                    $"{dish.Name} – {dish.Price} руб.");
-            }
+            RefreshDishList();
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
@@ -142,6 +134,15 @@ namespace RestaurantMenu
             GlobalData.SaveData();
         }
 
-        
+        private void RefreshDishList()
+        {
+            lstDishes.Items.Clear();
+
+            foreach (Dish dish in _menuController.GetAllDishes())
+            {
+                lstDishes.Items.Add(
+                    $"{dish.Name} – {dish.Price} руб.");
+            }
+        }
     }
 }

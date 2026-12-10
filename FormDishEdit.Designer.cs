@@ -43,6 +43,9 @@
             // btnSave
             // 
             this.btnSave.BackColor = System.Drawing.Color.Brown;
+            this.btnSave.FlatAppearance.BorderSize = 0;
+            this.btnSave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.ForeColor = System.Drawing.Color.LemonChiffon;
             this.btnSave.Location = new System.Drawing.Point(12, 473);
@@ -55,6 +58,10 @@
             // btnCancel
             // 
             this.btnCancel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
+            this.btnCancel.FlatAppearance.BorderSize = 0;
+            this.btnCancel.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.btnCancel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(112)))), ((int)(((byte)(65)))), ((int)(((byte)(65)))));
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancel.ForeColor = System.Drawing.Color.Brown;
             this.btnCancel.Location = new System.Drawing.Point(485, 473);
@@ -67,7 +74,9 @@
             // txtName
             // 
             this.txtName.BackColor = System.Drawing.Color.Maroon;
+            this.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtName.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtName.ForeColor = System.Drawing.SystemColors.Menu;
             this.txtName.Location = new System.Drawing.Point(156, 45);
             this.txtName.Name = "txtName";
             this.txtName.Size = new System.Drawing.Size(473, 41);
@@ -77,7 +86,9 @@
             // 
             this.cmbCategory.BackColor = System.Drawing.Color.Maroon;
             this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cmbCategory.Font = new System.Drawing.Font("Greengoth", 16F);
+            this.cmbCategory.ForeColor = System.Drawing.SystemColors.Menu;
             this.cmbCategory.FormattingEnabled = true;
             this.cmbCategory.Location = new System.Drawing.Point(156, 128);
             this.cmbCategory.Name = "cmbCategory";
@@ -87,7 +98,9 @@
             // txtPrice
             // 
             this.txtPrice.BackColor = System.Drawing.Color.Maroon;
+            this.txtPrice.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPrice.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPrice.ForeColor = System.Drawing.SystemColors.Menu;
             this.txtPrice.Location = new System.Drawing.Point(156, 292);
             this.txtPrice.Name = "txtPrice";
             this.txtPrice.Size = new System.Drawing.Size(473, 41);
@@ -96,7 +109,9 @@
             // txtComposition
             // 
             this.txtComposition.BackColor = System.Drawing.Color.Maroon;
+            this.txtComposition.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtComposition.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtComposition.ForeColor = System.Drawing.SystemColors.Menu;
             this.txtComposition.Location = new System.Drawing.Point(156, 209);
             this.txtComposition.Name = "txtComposition";
             this.txtComposition.Size = new System.Drawing.Size(473, 41);
