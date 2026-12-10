@@ -46,6 +46,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controller\IngredientController.cs" />
     <Compile Include="FormDishEdit.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -83,7 +84,7 @@
     <Compile Include="IObservable.cs" />
     <Compile Include="ISubscriber.cs" />
     <Compile Include="JsonStrategy.cs" />
-    <Compile Include="MenuController.cs" />
+    <Compile Include="Controller\MenuController.cs" />
     <Compile Include="MenuPublisher.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
