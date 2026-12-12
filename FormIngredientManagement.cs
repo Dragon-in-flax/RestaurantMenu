@@ -23,27 +23,15 @@ namespace RestaurantMenu
 
             ConfigureTables();
 
-            btnAddIngredient.Click += btnAddIngredient_Click;
-            btnUpdateIngredient.Click += btnUpdateIngredient_Click;
-            btnReceipt.Click += btnReceipt_Click;
-            btnWriteOff.Click += btnWriteOff_Click;
-            btnClose.Click += btnClose_Click;
-
-            lstIngredients.SelectedIndexChanged +=
-                lstIngredients_SelectedIndexChanged;
+            
 
             RefreshData();
         }
-
+        
         private void ConfigureTables()
         {
             dgvStock.AutoGenerateColumns = false;
             dgvStock.ReadOnly = true;
-            dgvStock.AllowUserToAddRows = false;
-            dgvStock.AllowUserToDeleteRows = false;
-            dgvStock.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvStock.AutoSizeColumnsMode =
-                DataGridViewAutoSizeColumnsMode.Fill;
 
             dgvStock.Columns.Clear();
 
@@ -72,12 +60,6 @@ namespace RestaurantMenu
             });
 
             dgvMovements.AutoGenerateColumns = false;
-            dgvMovements.ReadOnly = true;
-            dgvMovements.AllowUserToAddRows = false;
-            dgvMovements.AllowUserToDeleteRows = false;
-            dgvMovements.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvMovements.AutoSizeColumnsMode =
-                DataGridViewAutoSizeColumnsMode.Fill;
 
             dgvMovements.Columns.Clear();
 
@@ -331,5 +313,7 @@ namespace RestaurantMenu
         {
             Close();
         }
+
+
     }
 }

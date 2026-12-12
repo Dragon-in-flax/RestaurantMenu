@@ -61,23 +61,33 @@
             // 
             // dgvStock
             // 
+            this.dgvStock.AllowUserToAddRows = false;
+            this.dgvStock.AllowUserToDeleteRows = false;
+            this.dgvStock.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvStock.BackgroundColor = System.Drawing.Color.RosyBrown;
             this.dgvStock.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvStock.GridColor = System.Drawing.Color.LightCoral;
             this.dgvStock.Location = new System.Drawing.Point(10, 43);
             this.dgvStock.Name = "dgvStock";
+            this.dgvStock.ReadOnly = true;
             this.dgvStock.RowHeadersWidth = 62;
             this.dgvStock.RowTemplate.Height = 28;
+            this.dgvStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvStock.Size = new System.Drawing.Size(600, 330);
             this.dgvStock.TabIndex = 1;
             // 
             // dgvMovements
             // 
+            this.dgvMovements.AllowUserToAddRows = false;
+            this.dgvMovements.AllowUserToDeleteRows = false;
+            this.dgvMovements.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvMovements.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvMovements.Location = new System.Drawing.Point(10, 420);
             this.dgvMovements.Name = "dgvMovements";
+            this.dgvMovements.ReadOnly = true;
             this.dgvMovements.RowHeadersWidth = 62;
             this.dgvMovements.RowTemplate.Height = 28;
+            this.dgvMovements.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvMovements.Size = new System.Drawing.Size(600, 330);
             this.dgvMovements.TabIndex = 2;
             // 
@@ -175,6 +185,7 @@
             this.btnAddIngredient.TabIndex = 32;
             this.btnAddIngredient.Text = "Добавить ингредиент";
             this.btnAddIngredient.UseVisualStyleBackColor = false;
+            this.btnAddIngredient.Click += new System.EventHandler(this.btnAddIngredient_Click);
             // 
             // btnUpdateIngredient
             // 
@@ -190,6 +201,7 @@
             this.btnUpdateIngredient.TabIndex = 33;
             this.btnUpdateIngredient.Text = "Изменить ингредиент";
             this.btnUpdateIngredient.UseVisualStyleBackColor = false;
+            this.btnUpdateIngredient.Click += new System.EventHandler(this.btnUpdateIngredient_Click);
             // 
             // label1
             // 
@@ -225,6 +237,7 @@
             this.btnReceipt.TabIndex = 36;
             this.btnReceipt.Text = "Поступление";
             this.btnReceipt.UseVisualStyleBackColor = false;
+            this.btnReceipt.Click += new System.EventHandler(this.btnReceipt_Click);
             // 
             // btnWriteOff
             // 
@@ -240,6 +253,7 @@
             this.btnWriteOff.TabIndex = 37;
             this.btnWriteOff.Text = "Списание";
             this.btnWriteOff.UseVisualStyleBackColor = false;
+            this.btnWriteOff.Click += new System.EventHandler(this.btnWriteOff_Click);
             // 
             // btnClose
             // 
@@ -256,6 +270,7 @@
             this.btnClose.TabIndex = 38;
             this.btnClose.Text = "Закрыть";
             this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // FormIngredientManagement
             // 

@@ -147,8 +147,16 @@ namespace RestaurantMenu
 
         private void btnManageIngredients_Click(object sender, EventArgs e)
         {
-            using (FormIngredientManagement form =
-        new FormIngredientManagement())
+            using (FormIngredientManagement form = new FormIngredientManagement())
+            {
+                form.ShowDialog();
+            }
+        }
+
+        private void btnManageRecipes_Click(object sender, EventArgs e)
+        {
+            using (FormRecipeManagement form =
+        new FormRecipeManagement())
             {
                 form.ShowDialog();
             }

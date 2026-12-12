@@ -47,6 +47,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Controller\IngredientController.cs" />
+    <Compile Include="Controller\RecipeController.cs" />
     <Compile Include="FormDishEdit.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -64,6 +65,12 @@
     </Compile>
     <Compile Include="FormMenuManagement.Designer.cs">
       <DependentUpon>FormMenuManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormRecipeManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormRecipeManagement.Designer.cs">
+      <DependentUpon>FormRecipeManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="Object\Category.cs" />
     <Compile Include="Object\Dish.cs" />
@@ -117,6 +124,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormMenuManagement.resx">
       <DependentUpon>FormMenuManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormRecipeManagement.resx">
+      <DependentUpon>FormRecipeManagement.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

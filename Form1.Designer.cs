@@ -46,6 +46,7 @@
             this.btnOpenSubscribers = new System.Windows.Forms.Button();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
             this.btnManageMenu = new System.Windows.Forms.Button();
+            this.btnManageRecipes = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             this.SuspendLayout();
             // 
@@ -75,7 +76,7 @@
             this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAdd.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAdd.ForeColor = System.Drawing.Color.Brown;
-            this.btnAdd.Location = new System.Drawing.Point(804, 21);
+            this.btnAdd.Location = new System.Drawing.Point(20, 693);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(395, 59);
             this.btnAdd.TabIndex = 1;
@@ -122,7 +123,7 @@
             this.btnManageIngredients.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnManageIngredients.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnManageIngredients.ForeColor = System.Drawing.Color.Brown;
-            this.btnManageIngredients.Location = new System.Drawing.Point(804, 103);
+            this.btnManageIngredients.Location = new System.Drawing.Point(804, 22);
             this.btnManageIngredients.Name = "btnManageIngredients";
             this.btnManageIngredients.Size = new System.Drawing.Size(395, 59);
             this.btnManageIngredients.TabIndex = 5;
@@ -222,7 +223,7 @@
             this.btnOpenSubscribers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOpenSubscribers.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnOpenSubscribers.ForeColor = System.Drawing.Color.Brown;
-            this.btnOpenSubscribers.Location = new System.Drawing.Point(804, 190);
+            this.btnOpenSubscribers.Location = new System.Drawing.Point(804, 109);
             this.btnOpenSubscribers.Name = "btnOpenSubscribers";
             this.btnOpenSubscribers.Size = new System.Drawing.Size(395, 59);
             this.btnOpenSubscribers.TabIndex = 15;
@@ -251,7 +252,7 @@
             this.btnManageMenu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnManageMenu.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnManageMenu.ForeColor = System.Drawing.Color.Brown;
-            this.btnManageMenu.Location = new System.Drawing.Point(804, 272);
+            this.btnManageMenu.Location = new System.Drawing.Point(804, 191);
             this.btnManageMenu.Name = "btnManageMenu";
             this.btnManageMenu.Size = new System.Drawing.Size(395, 59);
             this.btnManageMenu.TabIndex = 17;
@@ -259,11 +260,29 @@
             this.btnManageMenu.UseVisualStyleBackColor = false;
             this.btnManageMenu.Click += new System.EventHandler(this.btnManageMenu_Click);
             // 
+            // btnManageRecipes
+            // 
+            this.btnManageRecipes.BackColor = System.Drawing.Color.PeachPuff;
+            this.btnManageRecipes.FlatAppearance.BorderSize = 0;
+            this.btnManageRecipes.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gold;
+            this.btnManageRecipes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gold;
+            this.btnManageRecipes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnManageRecipes.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnManageRecipes.ForeColor = System.Drawing.Color.Brown;
+            this.btnManageRecipes.Location = new System.Drawing.Point(804, 281);
+            this.btnManageRecipes.Name = "btnManageRecipes";
+            this.btnManageRecipes.Size = new System.Drawing.Size(395, 59);
+            this.btnManageRecipes.TabIndex = 18;
+            this.btnManageRecipes.Text = "Управление рецептами";
+            this.btnManageRecipes.UseVisualStyleBackColor = false;
+            this.btnManageRecipes.Click += new System.EventHandler(this.btnManageRecipes_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1228, 764);
+            this.Controls.Add(this.btnManageRecipes);
             this.Controls.Add(this.btnManageMenu);
             this.Controls.Add(this.cmbCategory);
             this.Controls.Add(this.btnOpenSubscribers);
@@ -310,6 +329,7 @@
         private System.Windows.Forms.Button btnOpenSubscribers;
         private System.Windows.Forms.ComboBox cmbCategory;
         private System.Windows.Forms.Button btnManageMenu;
+        private System.Windows.Forms.Button btnManageRecipes;
     }
 }
 
