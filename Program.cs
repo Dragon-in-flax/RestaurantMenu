@@ -4,6 +4,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+using RestaurantMenu.Forms;
+
 namespace RestaurantMenu
 {
     internal static class Program
@@ -43,7 +45,7 @@ namespace RestaurantMenu
                 }
             };
 
-            Application.Run(new Form1());
+            Application.Run(new FormRoleSelection());
         }
     }
 }

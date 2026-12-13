@@ -78,12 +78,6 @@
     <Compile Include="Forms\FormMenuManagement.Designer.cs">
       <DependentUpon>FormMenuManagement.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormRecipeManagement.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormRecipeManagement.Designer.cs">
-      <DependentUpon>FormRecipeManagement.cs</DependentUpon>
-    </Compile>
     <Compile Include="Forms\DishCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -158,12 +152,6 @@
     <Compile Include="Object\Dish.cs" />
     <Compile Include="Object\Employee.cs" />
     <Compile Include="IExportStrategies_Subscriber.cs" />
-    <Compile Include="Form1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </Compile>
     <Compile Include="Forms\FormEmployeeManagement.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -203,9 +191,6 @@
     <Compile Include="Stock\StockMovement.cs" />
     <Compile Include="TextStrategy.cs" />
     <Compile Include="State\WaitingState.cs" />
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormEmployeeManagement.resx">
       <DependentUpon>FormEmployeeManagement.cs</DependentUpon>
     </EmbeddedResource>
@@ -217,9 +202,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormMenuManagement.resx">
       <DependentUpon>FormMenuManagement.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormRecipeManagement.resx">
-      <DependentUpon>FormRecipeManagement.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\DishCard.resx">
       <DependentUpon>DishCard.cs</DependentUpon>
