@@ -30,6 +30,20 @@ namespace RestaurantMenu
             ReservedQuantityGrams = 0;
         }
 
+        // Восстанавливает остаток и резерв из файла сохранения.
+        public void RestoreState(decimal onHand, decimal reserved)
+        {
+            if (onHand < 0 || reserved < 0 || reserved > onHand)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(onHand),
+                    "Складские значения некорректны.");
+            }
+
+            OnHandQuantityGrams = onHand;
+            ReservedQuantityGrams = reserved;
+        }
+
         //Поступление продукта на склад
         public void AddStock(decimal quantityGrams)
         {
