@@ -12,8 +12,9 @@ namespace RestaurantMenu.Object
 
         public string IngredientNameAtOrder { get; private set; }
 
-        // Исходное количество ингредиента на одну порцию.
         public decimal OriginalQuantityGrams { get; private set; }
+
+        public bool IsAdditional { get; private set; }
 
         private decimal _multiplier;
 
@@ -36,20 +37,17 @@ namespace RestaurantMenu.Object
 
         public bool IsExcluded { get; set; }
 
-        public decimal GetFinalQuantity(int portions)
+        public IngredientAdjustment(
+            Ingredient ingredient,
+            decimal originalQuantityGrams)
+            : this(ingredient, originalQuantityGrams, false)
         {
-            if (portions <= 0)
-                throw new ArgumentOutOfRangeException(nameof(portions));
-
-            if (IsExcluded)
-                return 0;
-
-            return OriginalQuantityGrams * portions * Multiplier;
         }
 
         public IngredientAdjustment(
             Ingredient ingredient,
-            decimal originalQuantityGrams)
+            decimal originalQuantityGrams,
+            bool isAdditional)
         {
             if (ingredient == null)
                 throw new ArgumentNullException(nameof(ingredient));
@@ -61,8 +59,21 @@ namespace RestaurantMenu.Object
             Ingredient = ingredient;
             IngredientNameAtOrder = ingredient.Name;
             OriginalQuantityGrams = originalQuantityGrams;
+            IsAdditional = isAdditional;
+
             Multiplier = 1m;
             IsExcluded = false;
+        }
+
+        public decimal GetFinalQuantity(int portions)
+        {
+            if (portions <= 0)
+                throw new ArgumentOutOfRangeException(nameof(portions));
+
+            if (IsExcluded)
+                return 0;
+
+            return OriginalQuantityGrams * portions * Multiplier;
         }
     }
 }

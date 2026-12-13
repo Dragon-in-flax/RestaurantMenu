@@ -20,12 +20,34 @@ namespace RestaurantMenu.Object
 
         public decimal UnitPriceAtOrder { get; private set; }
 
+        public decimal AdditionalCharge { get; private set; }
+
         public decimal TotalPrice
         {
-            get { return UnitPriceAtOrder * Portions; }
+            get
+            {
+                return UnitPriceAtOrder * Portions + AdditionalCharge;
+            }
         }
 
-        public List<IngredientAdjustment> IngredientAdjustments { get; private set; }
+        public List<IngredientAdjustment> IngredientAdjustments
+        {
+            get;
+            private set;
+        }
+
+        public List<OrderIngredientReservation> Reservations
+        {
+            get;
+            private set;
+        }
+
+        public bool IsStockReserved
+        {
+            get { return Reservations.Count > 0 && !IsStockConsumed; }
+        }
+
+        public bool IsStockConsumed { get; private set; }
 
         public string Comment { get; set; }
 
@@ -49,9 +71,7 @@ namespace RestaurantMenu.Object
                 throw new ArgumentNullException(nameof(dish));
 
             if (portions <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(portions),
-                    "Количество порций должно быть больше нуля.");
+                throw new ArgumentOutOfRangeException(nameof(portions));
 
             Id = id;
             Dish = dish;
@@ -65,7 +85,9 @@ namespace RestaurantMenu.Object
             IngredientAdjustments =
                 new List<IngredientAdjustment>();
 
-            // Создаёт отдельную настройку для каждого ингредиента рецепта.
+            Reservations =
+                new List<OrderIngredientReservation>();
+
             foreach (RecipeItem recipeItem in dish.RecipeItems)
             {
                 IngredientAdjustments.Add(
@@ -84,11 +106,17 @@ namespace RestaurantMenu.Object
                     "Нельзя изменить позицию после начала приготовления.");
 
             if (portions <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(portions),
-                    "Количество порций должно быть больше нуля.");
+                throw new ArgumentOutOfRangeException(nameof(portions));
 
             Portions = portions;
+        }
+
+        public void SetAdditionalCharge(decimal charge)
+        {
+            if (charge < 0)
+                throw new ArgumentOutOfRangeException(nameof(charge));
+
+            AdditionalCharge = charge;
         }
 
         public bool StartCooking(out string errorMessage)
@@ -104,6 +132,29 @@ namespace RestaurantMenu.Object
         public bool Cancel(out string errorMessage)
         {
             return State.Cancel(this, out errorMessage);
+        }
+
+        public void SetReservations(
+            IEnumerable<OrderIngredientReservation> reservations)
+        {
+            if (reservations == null)
+                throw new ArgumentNullException(nameof(reservations));
+
+            Reservations.Clear();
+            Reservations.AddRange(reservations);
+            IsStockConsumed = false;
+        }
+
+        public void MarkStockConsumed()
+        {
+            IsStockConsumed = true;
+            Reservations.Clear();
+        }
+
+        public void ClearReservations()
+        {
+            Reservations.Clear();
+            IsStockConsumed = false;
         }
 
         internal void ChangeState(IOrderItemState newState)

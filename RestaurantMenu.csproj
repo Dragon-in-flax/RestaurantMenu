@@ -47,7 +47,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Controller\IngredientController.cs" />
+    <Compile Include="Controller\OrderController.cs" />
     <Compile Include="Controller\RecipeController.cs" />
+    <Compile Include="Decorator\ExtraIngredientDecorator.cs" />
     <Compile Include="FormDishEdit.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -138,8 +140,11 @@
     <Compile Include="Forms\OrderCard.Designer.cs">
       <DependentUpon>OrderCard.cs</DependentUpon>
     </Compile>
+    <Compile Include="Interface\ICostCalculator.cs" />
     <Compile Include="Interface\IOrderItemState.cs" />
+    <Compile Include="Decorator\BaseCostCalculator.cs" />
     <Compile Include="Object\Category.cs" />
+    <Compile Include="Decorator\CostDecorator.cs" />
     <Compile Include="Object\Dish.cs" />
     <Compile Include="Object\Employee.cs" />
     <Compile Include="IExportStrategies_Subscriber.cs" />
@@ -160,6 +165,7 @@
     <Compile Include="HRPublisher.cs" />
     <Compile Include="HtmlStrategy.cs" />
     <Compile Include="IFormatStrategy.cs" />
+    <Compile Include="Decorator\IncreasedIngredientDecorator.cs" />
     <Compile Include="Object\Ingredient.cs" />
     <Compile Include="IObservable.cs" />
     <Compile Include="ISubscriber.cs" />
@@ -168,6 +174,7 @@
     <Compile Include="MenuPublisher.cs" />
     <Compile Include="Object\IngredientAdjustment.cs" />
     <Compile Include="Object\Order.cs" />
+    <Compile Include="Object\OrderIngredientReservation.cs" />
     <Compile Include="Object\OrderItem.cs" />
     <Compile Include="Object\OrderStatus.cs" />
     <Compile Include="State\CancelledState.cs" />

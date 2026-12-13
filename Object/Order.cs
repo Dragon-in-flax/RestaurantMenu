@@ -21,10 +21,7 @@ namespace RestaurantMenu.Object
 
         public decimal TotalPrice
         {
-            get
-            {
-                return Items.Sum(item => item.TotalPrice);
-            }
+            get { return Items.Sum(item => item.TotalPrice); }
         }
 
         public OrderStatus Status
@@ -34,35 +31,32 @@ namespace RestaurantMenu.Object
                 if (Items.Count == 0)
                     return OrderStatus.Waiting;
 
-                if (Items.All(item =>
-                    item.State is CancelledState))
-                {
-                    return OrderStatus.Cancelled;
-                }
-
                 List<OrderItem> activeItems = Items
                     .Where(item => !(item.State is CancelledState))
                     .ToList();
 
-                if (activeItems.All(item =>
-                    item.State is ReadyState))
-                {
+                if (activeItems.Count == 0)
+                    return OrderStatus.Cancelled;
+
+                if (activeItems.All(item => item.State is ReadyState))
                     return OrderStatus.Ready;
-                }
 
-                if (activeItems.Any(item =>
-                    item.State is CookingState))
-                {
+                if (activeItems.Any(item => item.State is CookingState))
                     return OrderStatus.Cooking;
-                }
 
-                if (activeItems.Any(item =>
-                    item.State is ReadyState))
-                {
+                if (activeItems.Any(item => item.State is ReadyState))
                     return OrderStatus.InProgress;
-                }
 
                 return OrderStatus.Waiting;
+            }
+        }
+
+        public bool CanCancel
+        {
+            get
+            {
+                return Items.Count > 0 &&
+                       Items.All(item => item.State is WaitingState);
             }
         }
 
@@ -84,10 +78,7 @@ namespace RestaurantMenu.Object
 
         public bool RemoveItem(OrderItem item)
         {
-            if (item == null)
-                return false;
-
-            if (!item.CanEdit)
+            if (item == null || !item.CanEdit)
                 return false;
 
             return Items.Remove(item);
