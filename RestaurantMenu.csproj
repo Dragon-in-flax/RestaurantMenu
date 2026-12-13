@@ -138,6 +138,7 @@
     <Compile Include="Forms\OrderCard.Designer.cs">
       <DependentUpon>OrderCard.cs</DependentUpon>
     </Compile>
+    <Compile Include="Interface\IOrderItemState.cs" />
     <Compile Include="Object\Category.cs" />
     <Compile Include="Object\Dish.cs" />
     <Compile Include="Object\Employee.cs" />
@@ -165,6 +166,13 @@
     <Compile Include="JsonStrategy.cs" />
     <Compile Include="Controller\MenuController.cs" />
     <Compile Include="MenuPublisher.cs" />
+    <Compile Include="Object\IngredientAdjustment.cs" />
+    <Compile Include="Object\Order.cs" />
+    <Compile Include="Object\OrderItem.cs" />
+    <Compile Include="Object\OrderStatus.cs" />
+    <Compile Include="State\CancelledState.cs" />
+    <Compile Include="State\CookingState.cs" />
+    <Compile Include="State\OrderItemStateBase.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
@@ -173,9 +181,11 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Object\RecipeItem.cs" />
+    <Compile Include="State\ReadyState.cs" />
     <Compile Include="Stock\StockBalance.cs" />
     <Compile Include="Stock\StockMovement.cs" />
     <Compile Include="TextStrategy.cs" />
+    <Compile Include="State\WaitingState.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
