@@ -8,14 +8,41 @@ namespace RestaurantMenu
 {
     internal static class Program
     {
-        /// <summary>
-        /// Главная точка входа для приложения.
-        /// </summary>
         [STAThread]
         static void Main()
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            try
+            {
+                GlobalData.LoadData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Не удалось загрузить сохранённые данные.\n" + ex.Message,
+                    "Ошибка загрузки",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+
+            Application.ApplicationExit += (sender, e) =>
+            {
+                try
+                {
+                    GlobalData.SaveData();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        "Не удалось сохранить данные.\n" + ex.Message,
+                        "Ошибка сохранения",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            };
+
             Application.Run(new Form1());
         }
     }
