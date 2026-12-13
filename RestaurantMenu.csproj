@@ -50,22 +50,22 @@
     <Compile Include="Controller\OrderController.cs" />
     <Compile Include="Controller\RecipeController.cs" />
     <Compile Include="Decorator\ExtraIngredientDecorator.cs" />
-    <Compile Include="FormDishEdit.cs">
+    <Compile Include="Forms\FormDishEdit.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDishEdit.Designer.cs">
+    <Compile Include="Forms\FormDishEdit.Designer.cs">
       <DependentUpon>FormDishEdit.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormIngredientManagement.cs">
+    <Compile Include="Forms\FormIngredientManagement.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormIngredientManagement.Designer.cs">
+    <Compile Include="Forms\FormIngredientManagement.Designer.cs">
       <DependentUpon>FormIngredientManagement.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormMenuManagement.cs">
+    <Compile Include="Forms\FormMenuManagement.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormMenuManagement.Designer.cs">
+    <Compile Include="Forms\FormMenuManagement.Designer.cs">
       <DependentUpon>FormMenuManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="FormRecipeManagement.cs">
@@ -154,10 +154,10 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormEmployeeManagement.cs">
+    <Compile Include="Forms\FormEmployeeManagement.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormEmployeeManagement.Designer.cs">
+    <Compile Include="Forms\FormEmployeeManagement.Designer.cs">
       <DependentUpon>FormEmployeeManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="FormatterContext.cs" />
@@ -196,16 +196,16 @@
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormEmployeeManagement.resx">
+    <EmbeddedResource Include="Forms\FormEmployeeManagement.resx">
       <DependentUpon>FormEmployeeManagement.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDishEdit.resx">
+    <EmbeddedResource Include="Forms\FormDishEdit.resx">
       <DependentUpon>FormDishEdit.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormIngredientManagement.resx">
+    <EmbeddedResource Include="Forms\FormIngredientManagement.resx">
       <DependentUpon>FormIngredientManagement.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormMenuManagement.resx">
+    <EmbeddedResource Include="Forms\FormMenuManagement.resx">
       <DependentUpon>FormMenuManagement.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormRecipeManagement.resx">

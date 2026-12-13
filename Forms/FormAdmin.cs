@@ -17,29 +17,48 @@ namespace RestaurantMenu.Forms
             InitializeComponent();
         }
 
+        // Открывает управление меню.
         private void btnMenu_Click(object sender, EventArgs e)
         {
-
+            using (FormMenuManagement form = new FormMenuManagement())
+            {
+                form.ShowDialog();
+            }
         }
 
+        // Открывает управление ингредиентами и складом.
         private void btnIngredients_Click(object sender, EventArgs e)
         {
-
+            using (FormIngredientManagement form =
+                new FormIngredientManagement())
+            {
+                form.ShowDialog();
+            }
         }
 
+        // Открывает управление сотрудниками.
         private void btnEmployees_Click(object sender, EventArgs e)
         {
-
+            using (FormEmployeeManagement form =
+                new FormEmployeeManagement())
+            {
+                form.ShowDialog();
+            }
         }
 
+        // Открывает просмотр заказов.
         private void btnOrders_Click(object sender, EventArgs e)
         {
-
+            using (FormAdminOrders form = new FormAdminOrders())
+            {
+                form.ShowDialog();
+            }
         }
 
+        // Закрывает панель администратора.
         private void btnExit_Click(object sender, EventArgs e)
         {
-
+            Close();
         }
     }
 }

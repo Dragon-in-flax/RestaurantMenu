@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.txtName = new System.Windows.Forms.TextBox();
@@ -39,29 +39,29 @@
             this.lblCategory = new System.Windows.Forms.Label();
             this.lblName = new System.Windows.Forms.Label();
             this.pnlDishInfo = new System.Windows.Forms.Panel();
+            this.numPrice = new System.Windows.Forms.NumericUpDown();
             this.lblDishInfoTitle = new System.Windows.Forms.Label();
+            this.lblPrice = new System.Windows.Forms.Label();
             this.pnlRecipe = new System.Windows.Forms.Panel();
-            this.lblRecipeTitle = new System.Windows.Forms.Label();
-            this.lblIngredient = new System.Windows.Forms.Label();
-            this.cmbIngredient = new System.Windows.Forms.ComboBox();
-            this.lblQuantity = new System.Windows.Forms.Label();
-            this.numQuantity = new System.Windows.Forms.NumericUpDown();
+            this.btnRemoveIngredient = new System.Windows.Forms.Button();
             this.dgvRecipe = new System.Windows.Forms.DataGridView();
             this.colRecipeIngredient = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colRecipeQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colRecipePrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colRecipeCost = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnAddIngredient = new System.Windows.Forms.Button();
-            this.btnRemoveIngredient = new System.Windows.Forms.Button();
+            this.numQuantity = new System.Windows.Forms.NumericUpDown();
+            this.lblQuantity = new System.Windows.Forms.Label();
+            this.cmbIngredient = new System.Windows.Forms.ComboBox();
+            this.lblIngredient = new System.Windows.Forms.Label();
+            this.lblRecipeTitle = new System.Windows.Forms.Label();
             this.lblCostPriceTitle = new System.Windows.Forms.Label();
             this.lblCostPrice = new System.Windows.Forms.Label();
-            this.lblPrice = new System.Windows.Forms.Label();
-            this.numPrice = new System.Windows.Forms.NumericUpDown();
             this.pnlDishInfo.SuspendLayout();
-            this.pnlRecipe.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvRecipe)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPrice)).BeginInit();
+            this.pnlRecipe.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecipe)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).BeginInit();
             this.SuspendLayout();
             // 
             // btnSave
@@ -78,6 +78,7 @@
             this.btnSave.TabIndex = 31;
             this.btnSave.Text = "Сохранить";
             this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnCancel
             // 
@@ -94,6 +95,7 @@
             this.btnCancel.TabIndex = 32;
             this.btnCancel.Text = "Отмена";
             this.btnCancel.UseVisualStyleBackColor = false;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // txtName
             // 
@@ -181,6 +183,26 @@
             this.pnlDishInfo.Size = new System.Drawing.Size(500, 408);
             this.pnlDishInfo.TabIndex = 42;
             // 
+            // numPrice
+            // 
+            this.numPrice.BackColor = System.Drawing.Color.Maroon;
+            this.numPrice.DecimalPlaces = 2;
+            this.numPrice.ForeColor = System.Drawing.SystemColors.Menu;
+            this.numPrice.Increment = new decimal(new int[] {
+            5,
+            0,
+            0,
+            65536});
+            this.numPrice.Location = new System.Drawing.Point(193, 207);
+            this.numPrice.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
+            this.numPrice.Name = "numPrice";
+            this.numPrice.Size = new System.Drawing.Size(164, 41);
+            this.numPrice.TabIndex = 43;
+            // 
             // lblDishInfoTitle
             // 
             this.lblDishInfoTitle.AutoSize = true;
@@ -191,6 +213,16 @@
             this.lblDishInfoTitle.Size = new System.Drawing.Size(258, 36);
             this.lblDishInfoTitle.TabIndex = 42;
             this.lblDishInfoTitle.Text = "Основная информация";
+            // 
+            // lblPrice
+            // 
+            this.lblPrice.AutoSize = true;
+            this.lblPrice.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPrice.Location = new System.Drawing.Point(4, 212);
+            this.lblPrice.Name = "lblPrice";
+            this.lblPrice.Size = new System.Drawing.Size(169, 36);
+            this.lblPrice.TabIndex = 38;
+            this.lblPrice.Text = "Цена продажи";
             // 
             // pnlRecipe
             // 
@@ -211,81 +243,21 @@
             this.pnlRecipe.Size = new System.Drawing.Size(550, 630);
             this.pnlRecipe.TabIndex = 43;
             // 
-            // lblRecipeTitle
+            // btnRemoveIngredient
             // 
-            this.lblRecipeTitle.AutoSize = true;
-            this.lblRecipeTitle.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRecipeTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
-            this.lblRecipeTitle.Location = new System.Drawing.Point(3, 0);
-            this.lblRecipeTitle.Name = "lblRecipeTitle";
-            this.lblRecipeTitle.Size = new System.Drawing.Size(167, 36);
-            this.lblRecipeTitle.TabIndex = 44;
-            this.lblRecipeTitle.Text = "Рецепт блюда";
-            // 
-            // lblIngredient
-            // 
-            this.lblIngredient.AutoSize = true;
-            this.lblIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblIngredient.Location = new System.Drawing.Point(5, 42);
-            this.lblIngredient.Name = "lblIngredient";
-            this.lblIngredient.Size = new System.Drawing.Size(138, 36);
-            this.lblIngredient.TabIndex = 44;
-            this.lblIngredient.Text = "Ингредиент";
-            // 
-            // cmbIngredient
-            // 
-            this.cmbIngredient.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
-            this.cmbIngredient.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.cmbIngredient.BackColor = System.Drawing.Color.Coral;
-            this.cmbIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cmbIngredient.Font = new System.Drawing.Font("Greengoth", 16F);
-            this.cmbIngredient.ForeColor = System.Drawing.Color.DarkRed;
-            this.cmbIngredient.FormattingEnabled = true;
-            this.cmbIngredient.Location = new System.Drawing.Point(149, 39);
-            this.cmbIngredient.Name = "cmbIngredient";
-            this.cmbIngredient.Size = new System.Drawing.Size(346, 44);
-            this.cmbIngredient.TabIndex = 44;
-            this.cmbIngredient.TextUpdate += new System.EventHandler(this.cmbIngredient_TextUpdate);
-            // 
-            // lblQuantity
-            // 
-            this.lblQuantity.AutoSize = true;
-            this.lblQuantity.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblQuantity.Location = new System.Drawing.Point(6, 91);
-            this.lblQuantity.Name = "lblQuantity";
-            this.lblQuantity.Size = new System.Drawing.Size(163, 36);
-            this.lblQuantity.TabIndex = 45;
-            this.lblQuantity.Text = "Количество, г";
-            // 
-            // numQuantity
-            // 
-            this.numQuantity.BackColor = System.Drawing.Color.Coral;
-            this.numQuantity.DecimalPlaces = 1;
-            this.numQuantity.ForeColor = System.Drawing.Color.DarkRed;
-            this.numQuantity.Increment = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.numQuantity.Location = new System.Drawing.Point(190, 89);
-            this.numQuantity.Maximum = new decimal(new int[] {
-            1000000,
-            0,
-            0,
-            0});
-            this.numQuantity.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            this.numQuantity.Name = "numQuantity";
-            this.numQuantity.Size = new System.Drawing.Size(164, 41);
-            this.numQuantity.TabIndex = 44;
-            this.numQuantity.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
+            this.btnRemoveIngredient.BackColor = System.Drawing.Color.Brown;
+            this.btnRemoveIngredient.FlatAppearance.BorderSize = 0;
+            this.btnRemoveIngredient.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
+            this.btnRemoveIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRemoveIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRemoveIngredient.ForeColor = System.Drawing.Color.LemonChiffon;
+            this.btnRemoveIngredient.Location = new System.Drawing.Point(9, 560);
+            this.btnRemoveIngredient.Name = "btnRemoveIngredient";
+            this.btnRemoveIngredient.Size = new System.Drawing.Size(379, 59);
+            this.btnRemoveIngredient.TabIndex = 47;
+            this.btnRemoveIngredient.Text = "Удалить выбранный ингредиент";
+            this.btnRemoveIngredient.UseVisualStyleBackColor = false;
+            this.btnRemoveIngredient.Click += new System.EventHandler(this.btnRemoveIngredient_Click);
             // 
             // dgvRecipe
             // 
@@ -293,28 +265,28 @@
             this.dgvRecipe.AllowUserToDeleteRows = false;
             this.dgvRecipe.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvRecipe.BackgroundColor = System.Drawing.Color.White;
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Greengoth", 16F);
-            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvRecipe.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Greengoth", 16F);
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvRecipe.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvRecipe.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvRecipe.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colRecipeIngredient,
             this.colRecipeQuantity,
             this.colRecipePrice,
             this.colRecipeCost});
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Greengoth", 16F);
-            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.Maroon;
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.Info;
-            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvRecipe.DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Greengoth", 16F);
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.Maroon;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.Info;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvRecipe.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvRecipe.Location = new System.Drawing.Point(9, 212);
             this.dgvRecipe.MultiSelect = false;
             this.dgvRecipe.Name = "dgvRecipe";
@@ -370,21 +342,81 @@
             this.btnAddIngredient.UseVisualStyleBackColor = false;
             this.btnAddIngredient.Click += new System.EventHandler(this.btnAddIngredient_Click);
             // 
-            // btnRemoveIngredient
+            // numQuantity
             // 
-            this.btnRemoveIngredient.BackColor = System.Drawing.Color.Brown;
-            this.btnRemoveIngredient.FlatAppearance.BorderSize = 0;
-            this.btnRemoveIngredient.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
-            this.btnRemoveIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRemoveIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRemoveIngredient.ForeColor = System.Drawing.Color.LemonChiffon;
-            this.btnRemoveIngredient.Location = new System.Drawing.Point(9, 560);
-            this.btnRemoveIngredient.Name = "btnRemoveIngredient";
-            this.btnRemoveIngredient.Size = new System.Drawing.Size(379, 59);
-            this.btnRemoveIngredient.TabIndex = 47;
-            this.btnRemoveIngredient.Text = "Удалить выбранный ингредиент";
-            this.btnRemoveIngredient.UseVisualStyleBackColor = false;
-            this.btnRemoveIngredient.Click += new System.EventHandler(this.btnRemoveIngredient_Click);
+            this.numQuantity.BackColor = System.Drawing.Color.Coral;
+            this.numQuantity.DecimalPlaces = 1;
+            this.numQuantity.ForeColor = System.Drawing.Color.DarkRed;
+            this.numQuantity.Increment = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            this.numQuantity.Location = new System.Drawing.Point(190, 89);
+            this.numQuantity.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
+            this.numQuantity.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            65536});
+            this.numQuantity.Name = "numQuantity";
+            this.numQuantity.Size = new System.Drawing.Size(164, 41);
+            this.numQuantity.TabIndex = 44;
+            this.numQuantity.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            65536});
+            // 
+            // lblQuantity
+            // 
+            this.lblQuantity.AutoSize = true;
+            this.lblQuantity.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblQuantity.Location = new System.Drawing.Point(6, 91);
+            this.lblQuantity.Name = "lblQuantity";
+            this.lblQuantity.Size = new System.Drawing.Size(163, 36);
+            this.lblQuantity.TabIndex = 45;
+            this.lblQuantity.Text = "Количество, г";
+            // 
+            // cmbIngredient
+            // 
+            this.cmbIngredient.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            this.cmbIngredient.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            this.cmbIngredient.BackColor = System.Drawing.Color.Coral;
+            this.cmbIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbIngredient.Font = new System.Drawing.Font("Greengoth", 16F);
+            this.cmbIngredient.ForeColor = System.Drawing.Color.DarkRed;
+            this.cmbIngredient.FormattingEnabled = true;
+            this.cmbIngredient.Location = new System.Drawing.Point(149, 39);
+            this.cmbIngredient.Name = "cmbIngredient";
+            this.cmbIngredient.Size = new System.Drawing.Size(346, 44);
+            this.cmbIngredient.TabIndex = 44;
+            this.cmbIngredient.TextUpdate += new System.EventHandler(this.cmbIngredient_TextUpdate);
+            // 
+            // lblIngredient
+            // 
+            this.lblIngredient.AutoSize = true;
+            this.lblIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblIngredient.Location = new System.Drawing.Point(5, 42);
+            this.lblIngredient.Name = "lblIngredient";
+            this.lblIngredient.Size = new System.Drawing.Size(138, 36);
+            this.lblIngredient.TabIndex = 44;
+            this.lblIngredient.Text = "Ингредиент";
+            // 
+            // lblRecipeTitle
+            // 
+            this.lblRecipeTitle.AutoSize = true;
+            this.lblRecipeTitle.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRecipeTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
+            this.lblRecipeTitle.Location = new System.Drawing.Point(3, 0);
+            this.lblRecipeTitle.Name = "lblRecipeTitle";
+            this.lblRecipeTitle.Size = new System.Drawing.Size(167, 36);
+            this.lblRecipeTitle.TabIndex = 44;
+            this.lblRecipeTitle.Text = "Рецепт блюда";
             // 
             // lblCostPriceTitle
             // 
@@ -407,36 +439,6 @@
             this.lblCostPrice.TabIndex = 49;
             this.lblCostPrice.Text = "0,00";
             // 
-            // lblPrice
-            // 
-            this.lblPrice.AutoSize = true;
-            this.lblPrice.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPrice.Location = new System.Drawing.Point(4, 212);
-            this.lblPrice.Name = "lblPrice";
-            this.lblPrice.Size = new System.Drawing.Size(169, 36);
-            this.lblPrice.TabIndex = 38;
-            this.lblPrice.Text = "Цена продажи";
-            // 
-            // numPrice
-            // 
-            this.numPrice.BackColor = System.Drawing.Color.Maroon;
-            this.numPrice.DecimalPlaces = 2;
-            this.numPrice.ForeColor = System.Drawing.SystemColors.Menu;
-            this.numPrice.Increment = new decimal(new int[] {
-            5,
-            0,
-            0,
-            65536});
-            this.numPrice.Location = new System.Drawing.Point(193, 207);
-            this.numPrice.Maximum = new decimal(new int[] {
-            1000000,
-            0,
-            0,
-            0});
-            this.numPrice.Name = "numPrice";
-            this.numPrice.Size = new System.Drawing.Size(164, 41);
-            this.numPrice.TabIndex = 43;
-            // 
             // FormDishEdit
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -455,11 +457,11 @@
             this.Text = "Создание / редактирование блюда";
             this.pnlDishInfo.ResumeLayout(false);
             this.pnlDishInfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numPrice)).EndInit();
             this.pnlRecipe.ResumeLayout(false);
             this.pnlRecipe.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecipe)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numPrice)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

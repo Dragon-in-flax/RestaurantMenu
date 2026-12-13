@@ -529,9 +529,9 @@
             this.lblPricePerKilogram.ForeColor = System.Drawing.Color.Maroon;
             this.lblPricePerKilogram.Location = new System.Drawing.Point(18, 116);
             this.lblPricePerKilogram.Name = "lblPricePerKilogram";
-            this.lblPricePerKilogram.Size = new System.Drawing.Size(163, 36);
+            this.lblPricePerKilogram.Size = new System.Drawing.Size(130, 36);
             this.lblPricePerKilogram.TabIndex = 50;
-            this.lblPricePerKilogram.Text = "Количество, г";
+            this.lblPricePerKilogram.Text = "Цена за кг";
             // 
             // FormIngredientManagement
             // 

@@ -8,14 +8,21 @@ namespace RestaurantMenu
 {
     public class Dish
     {
-        public string Name {  get; set; }
+        public string Name { get; set; }
+
         public Category Category { get; set; }
+
         public string Composition { get; set; }
+
+        // Продажная цена блюда.
         public decimal Price { get; set; }
 
-        public List<RecipeItem> RecipeItems { get; set; } //Список ингредиентов в рецепте
+        // Признак публикации блюда в меню.
+        public bool IsPublished { get; set; }
 
-        // Себестоимость блюда на основе его рецепта
+        public List<RecipeItem> RecipeItems { get; set; }
+
+        // Рассчитывает себестоимость по составу рецепта.
         public decimal CostPrice
         {
             get
@@ -24,27 +31,34 @@ namespace RestaurantMenu
 
                 foreach (RecipeItem item in RecipeItems)
                 {
-                    total += item.QuantityGrams / 1000m
-                             * item.Ingredient.PurchasePricePerKg;
+                    total += item.QuantityGrams / 1000m *
+                             item.Ingredient.PurchasePricePerKg;
                 }
 
                 return total;
             }
         }
 
-        public Dish(string name, Category category, string composition, decimal price)
+        public Dish(
+            string name,
+            Category category,
+            string composition,
+            decimal price)
         {
             Name = name;
             Category = category;
             Composition = composition;
             Price = price;
-            //Пустой список ингредиентов рецепта при создании блюда
+
+            IsPublished = true;
+
             RecipeItems = new List<RecipeItem>();
         }
 
         public override string ToString()
         {
-            return $"{Name} – {Price} руб. ({Category.Name})";
+            return Name + " – " + Price + " руб. (" +
+                   Category.Name + ")";
         }
     }
 }
