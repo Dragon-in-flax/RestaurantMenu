@@ -72,6 +72,12 @@
     <Compile Include="FormRecipeManagement.Designer.cs">
       <DependentUpon>FormRecipeManagement.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\DishCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\DishCard.Designer.cs">
+      <DependentUpon>DishCard.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FormAdmin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -84,11 +90,35 @@
     <Compile Include="Forms\FormAdminOrders.Designer.cs">
       <DependentUpon>FormAdminOrders.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FormOrderCreate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormOrderCreate.Designer.cs">
+      <DependentUpon>FormOrderCreate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormOrderManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormOrderManagement.Designer.cs">
+      <DependentUpon>FormOrderManagement.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FormRoleSelection.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\FormRoleSelection.Designer.cs">
       <DependentUpon>FormRoleSelection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormWaiter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormWaiter.Designer.cs">
+      <DependentUpon>FormWaiter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormWaiterMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormWaiterMenu.Designer.cs">
+      <DependentUpon>FormWaiterMenu.cs</DependentUpon>
     </Compile>
     <Compile Include="Object\Category.cs" />
     <Compile Include="Object\Dish.cs" />
@@ -146,14 +176,29 @@
     <EmbeddedResource Include="FormRecipeManagement.resx">
       <DependentUpon>FormRecipeManagement.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DishCard.resx">
+      <DependentUpon>DishCard.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormAdmin.resx">
       <DependentUpon>FormAdmin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormAdminOrders.resx">
       <DependentUpon>FormAdminOrders.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormOrderCreate.resx">
+      <DependentUpon>FormOrderCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormOrderManagement.resx">
+      <DependentUpon>FormOrderManagement.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormRoleSelection.resx">
       <DependentUpon>FormRoleSelection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormWaiter.resx">
+      <DependentUpon>FormWaiter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormWaiterMenu.resx">
+      <DependentUpon>FormWaiterMenu.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
