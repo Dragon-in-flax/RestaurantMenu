@@ -37,43 +37,45 @@
             this.btnClose = new System.Windows.Forms.Button();
             this.tabControlMain = new System.Windows.Forms.TabControl();
             this.tabIngredients = new System.Windows.Forms.TabPage();
-            this.tabStock = new System.Windows.Forms.TabPage();
-            this.tabHistory = new System.Windows.Forms.TabPage();
-            this.lblSearchIngredients = new System.Windows.Forms.Label();
-            this.txtSearchIngredients = new System.Windows.Forms.TextBox();
-            this.dgvIngredients = new System.Windows.Forms.DataGridView();
-            this.btnAddIngredient = new System.Windows.Forms.Button();
+            this.numPricePerKilogram = new System.Windows.Forms.NumericUpDown();
+            this.lblPricePerKilogram = new System.Windows.Forms.Label();
             this.btnDeleteIngredient = new System.Windows.Forms.Button();
+            this.btnAddIngredient = new System.Windows.Forms.Button();
+            this.dgvIngredients = new System.Windows.Forms.DataGridView();
             this.colIngredientId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colIngredientName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colIngredientPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.txtSearchIngredients = new System.Windows.Forms.TextBox();
+            this.lblSearchIngredients = new System.Windows.Forms.Label();
+            this.tabStock = new System.Windows.Forms.TabPage();
+            this.grpStockOperation = new System.Windows.Forms.GroupBox();
+            this.btnStockOut = new System.Windows.Forms.Button();
+            this.btnStockIn = new System.Windows.Forms.Button();
+            this.numStockQuantity = new System.Windows.Forms.NumericUpDown();
+            this.lblStockQuantity = new System.Windows.Forms.Label();
+            this.cmbStockIngredient = new System.Windows.Forms.ComboBox();
+            this.lblStockIngredient = new System.Windows.Forms.Label();
             this.dgvStock = new System.Windows.Forms.DataGridView();
             this.colStockIngredient = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStockQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.grpStockOperation = new System.Windows.Forms.GroupBox();
-            this.lblStockIngredient = new System.Windows.Forms.Label();
-            this.cmbStockIngredient = new System.Windows.Forms.ComboBox();
-            this.numStockQuantity = new System.Windows.Forms.NumericUpDown();
-            this.lblStockQuantity = new System.Windows.Forms.Label();
-            this.btnStockIn = new System.Windows.Forms.Button();
-            this.btnStockOut = new System.Windows.Forms.Button();
+            this.tabHistory = new System.Windows.Forms.TabPage();
             this.dgvHistory = new System.Windows.Forms.DataGridView();
             this.colHistoryDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colHistoryIngredient = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colHistoryType = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colHistoryQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.numPricePerKilogram = new System.Windows.Forms.NumericUpDown();
-            this.lblPricePerKilogram = new System.Windows.Forms.Label();
+            this.txtIngredientName = new System.Windows.Forms.TextBox();
+            this.lblName = new System.Windows.Forms.Label();
             this.tabControlMain.SuspendLayout();
             this.tabIngredients.SuspendLayout();
-            this.tabStock.SuspendLayout();
-            this.tabHistory.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numPricePerKilogram)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvIngredients)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvStock)).BeginInit();
+            this.tabStock.SuspendLayout();
             this.grpStockOperation.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numStockQuantity)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvStock)).BeginInit();
+            this.tabHistory.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvHistory)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numPricePerKilogram)).BeginInit();
             this.SuspendLayout();
             // 
             // btnClose
@@ -109,6 +111,8 @@
             // tabIngredients
             // 
             this.tabIngredients.BackColor = System.Drawing.Color.PeachPuff;
+            this.tabIngredients.Controls.Add(this.txtIngredientName);
+            this.tabIngredients.Controls.Add(this.lblName);
             this.tabIngredients.Controls.Add(this.numPricePerKilogram);
             this.tabIngredients.Controls.Add(this.lblPricePerKilogram);
             this.tabIngredients.Controls.Add(this.btnDeleteIngredient);
@@ -123,51 +127,80 @@
             this.tabIngredients.TabIndex = 0;
             this.tabIngredients.Text = "Ингредиенты";
             // 
-            // tabStock
+            // numPricePerKilogram
             // 
-            this.tabStock.BackColor = System.Drawing.Color.Brown;
-            this.tabStock.Controls.Add(this.grpStockOperation);
-            this.tabStock.Controls.Add(this.dgvStock);
-            this.tabStock.Location = new System.Drawing.Point(4, 36);
-            this.tabStock.Name = "tabStock";
-            this.tabStock.Padding = new System.Windows.Forms.Padding(3);
-            this.tabStock.Size = new System.Drawing.Size(1070, 604);
-            this.tabStock.TabIndex = 1;
-            this.tabStock.Text = "Склад";
+            this.numPricePerKilogram.BackColor = System.Drawing.Color.Maroon;
+            this.numPricePerKilogram.DecimalPlaces = 1;
+            this.numPricePerKilogram.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numPricePerKilogram.ForeColor = System.Drawing.Color.LemonChiffon;
+            this.numPricePerKilogram.Increment = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            this.numPricePerKilogram.Location = new System.Drawing.Point(206, 444);
+            this.numPricePerKilogram.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
+            this.numPricePerKilogram.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            65536});
+            this.numPricePerKilogram.Name = "numPricePerKilogram";
+            this.numPricePerKilogram.Size = new System.Drawing.Size(164, 41);
+            this.numPricePerKilogram.TabIndex = 51;
+            this.numPricePerKilogram.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            65536});
             // 
-            // tabHistory
+            // lblPricePerKilogram
             // 
-            this.tabHistory.BackColor = System.Drawing.Color.LemonChiffon;
-            this.tabHistory.Controls.Add(this.dgvHistory);
-            this.tabHistory.Location = new System.Drawing.Point(4, 36);
-            this.tabHistory.Name = "tabHistory";
-            this.tabHistory.Padding = new System.Windows.Forms.Padding(3);
-            this.tabHistory.Size = new System.Drawing.Size(1070, 604);
-            this.tabHistory.TabIndex = 2;
-            this.tabHistory.Text = "История операций";
+            this.lblPricePerKilogram.AutoSize = true;
+            this.lblPricePerKilogram.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPricePerKilogram.ForeColor = System.Drawing.Color.Maroon;
+            this.lblPricePerKilogram.Location = new System.Drawing.Point(17, 449);
+            this.lblPricePerKilogram.Name = "lblPricePerKilogram";
+            this.lblPricePerKilogram.Size = new System.Drawing.Size(130, 36);
+            this.lblPricePerKilogram.TabIndex = 50;
+            this.lblPricePerKilogram.Text = "Цена за кг";
             // 
-            // lblSearchIngredients
+            // btnDeleteIngredient
             // 
-            this.lblSearchIngredients.AutoSize = true;
-            this.lblSearchIngredients.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSearchIngredients.ForeColor = System.Drawing.Color.Maroon;
-            this.lblSearchIngredients.Location = new System.Drawing.Point(18, 41);
-            this.lblSearchIngredients.Name = "lblSearchIngredients";
-            this.lblSearchIngredients.Size = new System.Drawing.Size(80, 36);
-            this.lblSearchIngredients.TabIndex = 45;
-            this.lblSearchIngredients.Text = "Поиск";
+            this.btnDeleteIngredient.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
+            this.btnDeleteIngredient.FlatAppearance.BorderSize = 0;
+            this.btnDeleteIngredient.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.btnDeleteIngredient.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(112)))), ((int)(((byte)(65)))), ((int)(((byte)(65)))));
+            this.btnDeleteIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDeleteIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDeleteIngredient.ForeColor = System.Drawing.Color.Brown;
+            this.btnDeleteIngredient.Location = new System.Drawing.Point(233, 537);
+            this.btnDeleteIngredient.Name = "btnDeleteIngredient";
+            this.btnDeleteIngredient.Size = new System.Drawing.Size(210, 59);
+            this.btnDeleteIngredient.TabIndex = 49;
+            this.btnDeleteIngredient.Text = "Удалить";
+            this.btnDeleteIngredient.UseVisualStyleBackColor = false;
+            this.btnDeleteIngredient.Click += new System.EventHandler(this.btnDeleteIngredient_Click);
             // 
-            // txtSearchIngredients
+            // btnAddIngredient
             // 
-            this.txtSearchIngredients.BackColor = System.Drawing.Color.Maroon;
-            this.txtSearchIngredients.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtSearchIngredients.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchIngredients.ForeColor = System.Drawing.Color.PeachPuff;
-            this.txtSearchIngredients.Location = new System.Drawing.Point(104, 41);
-            this.txtSearchIngredients.Name = "txtSearchIngredients";
-            this.txtSearchIngredients.Size = new System.Drawing.Size(339, 41);
-            this.txtSearchIngredients.TabIndex = 46;
-            this.txtSearchIngredients.TextChanged += new System.EventHandler(this.txtSearchIngredients_TextChanged);
+            this.btnAddIngredient.BackColor = System.Drawing.Color.Brown;
+            this.btnAddIngredient.FlatAppearance.BorderSize = 0;
+            this.btnAddIngredient.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
+            this.btnAddIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddIngredient.ForeColor = System.Drawing.Color.LemonChiffon;
+            this.btnAddIngredient.Location = new System.Drawing.Point(6, 537);
+            this.btnAddIngredient.Name = "btnAddIngredient";
+            this.btnAddIngredient.Size = new System.Drawing.Size(210, 59);
+            this.btnAddIngredient.TabIndex = 48;
+            this.btnAddIngredient.Text = "Добавить";
+            this.btnAddIngredient.UseVisualStyleBackColor = false;
+            this.btnAddIngredient.Click += new System.EventHandler(this.btnAddIngredient_Click);
             // 
             // dgvIngredients
             // 
@@ -177,7 +210,7 @@
             this.dgvIngredients.BackgroundColor = System.Drawing.Color.White;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Greengoth", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Greengoth", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
@@ -208,39 +241,6 @@
             this.dgvIngredients.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvIngredients_CellValueChanged);
             this.dgvIngredients.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvIngredients_CurrentCellDirtyStateChanged);
             // 
-            // btnAddIngredient
-            // 
-            this.btnAddIngredient.BackColor = System.Drawing.Color.Brown;
-            this.btnAddIngredient.FlatAppearance.BorderSize = 0;
-            this.btnAddIngredient.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
-            this.btnAddIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddIngredient.ForeColor = System.Drawing.Color.LemonChiffon;
-            this.btnAddIngredient.Location = new System.Drawing.Point(6, 537);
-            this.btnAddIngredient.Name = "btnAddIngredient";
-            this.btnAddIngredient.Size = new System.Drawing.Size(210, 59);
-            this.btnAddIngredient.TabIndex = 48;
-            this.btnAddIngredient.Text = "Добавить";
-            this.btnAddIngredient.UseVisualStyleBackColor = false;
-            this.btnAddIngredient.Click += new System.EventHandler(this.btnAddIngredient_Click);
-            // 
-            // btnDeleteIngredient
-            // 
-            this.btnDeleteIngredient.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
-            this.btnDeleteIngredient.FlatAppearance.BorderSize = 0;
-            this.btnDeleteIngredient.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
-            this.btnDeleteIngredient.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(112)))), ((int)(((byte)(65)))), ((int)(((byte)(65)))));
-            this.btnDeleteIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDeleteIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDeleteIngredient.ForeColor = System.Drawing.Color.Brown;
-            this.btnDeleteIngredient.Location = new System.Drawing.Point(233, 537);
-            this.btnDeleteIngredient.Name = "btnDeleteIngredient";
-            this.btnDeleteIngredient.Size = new System.Drawing.Size(210, 59);
-            this.btnDeleteIngredient.TabIndex = 49;
-            this.btnDeleteIngredient.Text = "Удалить";
-            this.btnDeleteIngredient.UseVisualStyleBackColor = false;
-            this.btnDeleteIngredient.Click += new System.EventHandler(this.btnDeleteIngredient_Click);
-            // 
             // colIngredientId
             // 
             this.colIngredientId.HeaderText = "ID";
@@ -259,6 +259,154 @@
             this.colIngredientPrice.HeaderText = "Цена за кг";
             this.colIngredientPrice.MinimumWidth = 8;
             this.colIngredientPrice.Name = "colIngredientPrice";
+            // 
+            // txtSearchIngredients
+            // 
+            this.txtSearchIngredients.BackColor = System.Drawing.Color.Maroon;
+            this.txtSearchIngredients.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtSearchIngredients.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearchIngredients.ForeColor = System.Drawing.Color.PeachPuff;
+            this.txtSearchIngredients.Location = new System.Drawing.Point(104, 41);
+            this.txtSearchIngredients.Name = "txtSearchIngredients";
+            this.txtSearchIngredients.Size = new System.Drawing.Size(339, 41);
+            this.txtSearchIngredients.TabIndex = 46;
+            this.txtSearchIngredients.TextChanged += new System.EventHandler(this.txtSearchIngredients_TextChanged);
+            // 
+            // lblSearchIngredients
+            // 
+            this.lblSearchIngredients.AutoSize = true;
+            this.lblSearchIngredients.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSearchIngredients.ForeColor = System.Drawing.Color.Maroon;
+            this.lblSearchIngredients.Location = new System.Drawing.Point(18, 41);
+            this.lblSearchIngredients.Name = "lblSearchIngredients";
+            this.lblSearchIngredients.Size = new System.Drawing.Size(80, 36);
+            this.lblSearchIngredients.TabIndex = 45;
+            this.lblSearchIngredients.Text = "Поиск";
+            // 
+            // tabStock
+            // 
+            this.tabStock.BackColor = System.Drawing.Color.Brown;
+            this.tabStock.Controls.Add(this.grpStockOperation);
+            this.tabStock.Controls.Add(this.dgvStock);
+            this.tabStock.Location = new System.Drawing.Point(4, 36);
+            this.tabStock.Name = "tabStock";
+            this.tabStock.Padding = new System.Windows.Forms.Padding(3);
+            this.tabStock.Size = new System.Drawing.Size(1070, 604);
+            this.tabStock.TabIndex = 1;
+            this.tabStock.Text = "Склад";
+            // 
+            // grpStockOperation
+            // 
+            this.grpStockOperation.Controls.Add(this.btnStockOut);
+            this.grpStockOperation.Controls.Add(this.btnStockIn);
+            this.grpStockOperation.Controls.Add(this.numStockQuantity);
+            this.grpStockOperation.Controls.Add(this.lblStockQuantity);
+            this.grpStockOperation.Controls.Add(this.cmbStockIngredient);
+            this.grpStockOperation.Controls.Add(this.lblStockIngredient);
+            this.grpStockOperation.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpStockOperation.ForeColor = System.Drawing.Color.LemonChiffon;
+            this.grpStockOperation.Location = new System.Drawing.Point(18, 21);
+            this.grpStockOperation.Name = "grpStockOperation";
+            this.grpStockOperation.Size = new System.Drawing.Size(515, 324);
+            this.grpStockOperation.TabIndex = 49;
+            this.grpStockOperation.TabStop = false;
+            this.grpStockOperation.Text = "Складская операция";
+            // 
+            // btnStockOut
+            // 
+            this.btnStockOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
+            this.btnStockOut.FlatAppearance.BorderSize = 0;
+            this.btnStockOut.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.btnStockOut.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(112)))), ((int)(((byte)(65)))), ((int)(((byte)(65)))));
+            this.btnStockOut.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStockOut.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnStockOut.ForeColor = System.Drawing.Color.Brown;
+            this.btnStockOut.Location = new System.Drawing.Point(266, 248);
+            this.btnStockOut.Name = "btnStockOut";
+            this.btnStockOut.Size = new System.Drawing.Size(243, 59);
+            this.btnStockOut.TabIndex = 51;
+            this.btnStockOut.Text = "Списание";
+            this.btnStockOut.UseVisualStyleBackColor = false;
+            this.btnStockOut.Click += new System.EventHandler(this.btnStockOut_Click);
+            // 
+            // btnStockIn
+            // 
+            this.btnStockIn.BackColor = System.Drawing.Color.Maroon;
+            this.btnStockIn.FlatAppearance.BorderSize = 0;
+            this.btnStockIn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
+            this.btnStockIn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStockIn.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnStockIn.ForeColor = System.Drawing.Color.LemonChiffon;
+            this.btnStockIn.Location = new System.Drawing.Point(6, 248);
+            this.btnStockIn.Name = "btnStockIn";
+            this.btnStockIn.Size = new System.Drawing.Size(243, 59);
+            this.btnStockIn.TabIndex = 49;
+            this.btnStockIn.Text = "Поступление";
+            this.btnStockIn.UseVisualStyleBackColor = false;
+            this.btnStockIn.Click += new System.EventHandler(this.btnStockIn_Click);
+            // 
+            // numStockQuantity
+            // 
+            this.numStockQuantity.BackColor = System.Drawing.Color.LemonChiffon;
+            this.numStockQuantity.DecimalPlaces = 1;
+            this.numStockQuantity.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
+            this.numStockQuantity.Increment = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            this.numStockQuantity.Location = new System.Drawing.Point(196, 132);
+            this.numStockQuantity.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
+            this.numStockQuantity.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            65536});
+            this.numStockQuantity.Name = "numStockQuantity";
+            this.numStockQuantity.Size = new System.Drawing.Size(164, 41);
+            this.numStockQuantity.TabIndex = 48;
+            this.numStockQuantity.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            65536});
+            // 
+            // lblStockQuantity
+            // 
+            this.lblStockQuantity.AutoSize = true;
+            this.lblStockQuantity.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStockQuantity.Location = new System.Drawing.Point(7, 137);
+            this.lblStockQuantity.Name = "lblStockQuantity";
+            this.lblStockQuantity.Size = new System.Drawing.Size(163, 36);
+            this.lblStockQuantity.TabIndex = 47;
+            this.lblStockQuantity.Text = "Количество, г";
+            // 
+            // cmbStockIngredient
+            // 
+            this.cmbStockIngredient.BackColor = System.Drawing.Color.LemonChiffon;
+            this.cmbStockIngredient.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbStockIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbStockIngredient.Font = new System.Drawing.Font("Greengoth", 16F);
+            this.cmbStockIngredient.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
+            this.cmbStockIngredient.FormattingEnabled = true;
+            this.cmbStockIngredient.Location = new System.Drawing.Point(150, 56);
+            this.cmbStockIngredient.Name = "cmbStockIngredient";
+            this.cmbStockIngredient.Size = new System.Drawing.Size(346, 44);
+            this.cmbStockIngredient.TabIndex = 46;
+            // 
+            // lblStockIngredient
+            // 
+            this.lblStockIngredient.AutoSize = true;
+            this.lblStockIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStockIngredient.Location = new System.Drawing.Point(6, 56);
+            this.lblStockIngredient.Name = "lblStockIngredient";
+            this.lblStockIngredient.Size = new System.Drawing.Size(138, 36);
+            this.lblStockIngredient.TabIndex = 45;
+            this.lblStockIngredient.Text = "Ингредиент";
             // 
             // dgvStock
             // 
@@ -311,118 +459,16 @@
             this.colStockQuantity.Name = "colStockQuantity";
             this.colStockQuantity.ReadOnly = true;
             // 
-            // grpStockOperation
+            // tabHistory
             // 
-            this.grpStockOperation.Controls.Add(this.btnStockOut);
-            this.grpStockOperation.Controls.Add(this.btnStockIn);
-            this.grpStockOperation.Controls.Add(this.numStockQuantity);
-            this.grpStockOperation.Controls.Add(this.lblStockQuantity);
-            this.grpStockOperation.Controls.Add(this.cmbStockIngredient);
-            this.grpStockOperation.Controls.Add(this.lblStockIngredient);
-            this.grpStockOperation.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpStockOperation.ForeColor = System.Drawing.Color.LemonChiffon;
-            this.grpStockOperation.Location = new System.Drawing.Point(18, 21);
-            this.grpStockOperation.Name = "grpStockOperation";
-            this.grpStockOperation.Size = new System.Drawing.Size(515, 324);
-            this.grpStockOperation.TabIndex = 49;
-            this.grpStockOperation.TabStop = false;
-            this.grpStockOperation.Text = "Складская операция";
-            // 
-            // lblStockIngredient
-            // 
-            this.lblStockIngredient.AutoSize = true;
-            this.lblStockIngredient.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStockIngredient.Location = new System.Drawing.Point(6, 56);
-            this.lblStockIngredient.Name = "lblStockIngredient";
-            this.lblStockIngredient.Size = new System.Drawing.Size(138, 36);
-            this.lblStockIngredient.TabIndex = 45;
-            this.lblStockIngredient.Text = "Ингредиент";
-            // 
-            // cmbStockIngredient
-            // 
-            this.cmbStockIngredient.BackColor = System.Drawing.Color.LemonChiffon;
-            this.cmbStockIngredient.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbStockIngredient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cmbStockIngredient.Font = new System.Drawing.Font("Greengoth", 16F);
-            this.cmbStockIngredient.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
-            this.cmbStockIngredient.FormattingEnabled = true;
-            this.cmbStockIngredient.Location = new System.Drawing.Point(150, 56);
-            this.cmbStockIngredient.Name = "cmbStockIngredient";
-            this.cmbStockIngredient.Size = new System.Drawing.Size(346, 44);
-            this.cmbStockIngredient.TabIndex = 46;
-            // 
-            // numStockQuantity
-            // 
-            this.numStockQuantity.BackColor = System.Drawing.Color.LemonChiffon;
-            this.numStockQuantity.DecimalPlaces = 1;
-            this.numStockQuantity.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
-            this.numStockQuantity.Increment = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.numStockQuantity.Location = new System.Drawing.Point(196, 132);
-            this.numStockQuantity.Maximum = new decimal(new int[] {
-            1000000,
-            0,
-            0,
-            0});
-            this.numStockQuantity.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            this.numStockQuantity.Name = "numStockQuantity";
-            this.numStockQuantity.Size = new System.Drawing.Size(164, 41);
-            this.numStockQuantity.TabIndex = 48;
-            this.numStockQuantity.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            // 
-            // lblStockQuantity
-            // 
-            this.lblStockQuantity.AutoSize = true;
-            this.lblStockQuantity.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStockQuantity.Location = new System.Drawing.Point(7, 137);
-            this.lblStockQuantity.Name = "lblStockQuantity";
-            this.lblStockQuantity.Size = new System.Drawing.Size(163, 36);
-            this.lblStockQuantity.TabIndex = 47;
-            this.lblStockQuantity.Text = "Количество, г";
-            // 
-            // btnStockIn
-            // 
-            this.btnStockIn.BackColor = System.Drawing.Color.Maroon;
-            this.btnStockIn.FlatAppearance.BorderSize = 0;
-            this.btnStockIn.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Maroon;
-            this.btnStockIn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnStockIn.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnStockIn.ForeColor = System.Drawing.Color.LemonChiffon;
-            this.btnStockIn.Location = new System.Drawing.Point(6, 248);
-            this.btnStockIn.Name = "btnStockIn";
-            this.btnStockIn.Size = new System.Drawing.Size(243, 59);
-            this.btnStockIn.TabIndex = 49;
-            this.btnStockIn.Text = "Поступление";
-            this.btnStockIn.UseVisualStyleBackColor = false;
-            this.btnStockIn.Click += new System.EventHandler(this.btnStockIn_Click);
-            // 
-            // btnStockOut
-            // 
-            this.btnStockOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(26)))), ((int)(((byte)(26)))));
-            this.btnStockOut.FlatAppearance.BorderSize = 0;
-            this.btnStockOut.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
-            this.btnStockOut.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(112)))), ((int)(((byte)(65)))), ((int)(((byte)(65)))));
-            this.btnStockOut.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnStockOut.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnStockOut.ForeColor = System.Drawing.Color.Brown;
-            this.btnStockOut.Location = new System.Drawing.Point(266, 248);
-            this.btnStockOut.Name = "btnStockOut";
-            this.btnStockOut.Size = new System.Drawing.Size(243, 59);
-            this.btnStockOut.TabIndex = 51;
-            this.btnStockOut.Text = "Списание";
-            this.btnStockOut.UseVisualStyleBackColor = false;
-            this.btnStockOut.Click += new System.EventHandler(this.btnStockOut_Click);
+            this.tabHistory.BackColor = System.Drawing.Color.LemonChiffon;
+            this.tabHistory.Controls.Add(this.dgvHistory);
+            this.tabHistory.Location = new System.Drawing.Point(4, 36);
+            this.tabHistory.Name = "tabHistory";
+            this.tabHistory.Padding = new System.Windows.Forms.Padding(3);
+            this.tabHistory.Size = new System.Drawing.Size(1070, 604);
+            this.tabHistory.TabIndex = 2;
+            this.tabHistory.Text = "История операций";
             // 
             // dgvHistory
             // 
@@ -491,47 +537,27 @@
             this.colHistoryQuantity.Name = "colHistoryQuantity";
             this.colHistoryQuantity.ReadOnly = true;
             // 
-            // numPricePerKilogram
+            // txtIngredientName
             // 
-            this.numPricePerKilogram.BackColor = System.Drawing.Color.Maroon;
-            this.numPricePerKilogram.DecimalPlaces = 1;
-            this.numPricePerKilogram.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numPricePerKilogram.ForeColor = System.Drawing.Color.LemonChiffon;
-            this.numPricePerKilogram.Increment = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.numPricePerKilogram.Location = new System.Drawing.Point(207, 111);
-            this.numPricePerKilogram.Maximum = new decimal(new int[] {
-            1000000,
-            0,
-            0,
-            0});
-            this.numPricePerKilogram.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            this.numPricePerKilogram.Name = "numPricePerKilogram";
-            this.numPricePerKilogram.Size = new System.Drawing.Size(164, 41);
-            this.numPricePerKilogram.TabIndex = 51;
-            this.numPricePerKilogram.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
+            this.txtIngredientName.BackColor = System.Drawing.Color.Maroon;
+            this.txtIngredientName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtIngredientName.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtIngredientName.ForeColor = System.Drawing.Color.PeachPuff;
+            this.txtIngredientName.Location = new System.Drawing.Point(137, 386);
+            this.txtIngredientName.Name = "txtIngredientName";
+            this.txtIngredientName.Size = new System.Drawing.Size(306, 41);
+            this.txtIngredientName.TabIndex = 53;
             // 
-            // lblPricePerKilogram
+            // lblName
             // 
-            this.lblPricePerKilogram.AutoSize = true;
-            this.lblPricePerKilogram.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPricePerKilogram.ForeColor = System.Drawing.Color.Maroon;
-            this.lblPricePerKilogram.Location = new System.Drawing.Point(18, 116);
-            this.lblPricePerKilogram.Name = "lblPricePerKilogram";
-            this.lblPricePerKilogram.Size = new System.Drawing.Size(130, 36);
-            this.lblPricePerKilogram.TabIndex = 50;
-            this.lblPricePerKilogram.Text = "Цена за кг";
+            this.lblName.AutoSize = true;
+            this.lblName.Font = new System.Drawing.Font("Greengoth", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblName.ForeColor = System.Drawing.Color.Maroon;
+            this.lblName.Location = new System.Drawing.Point(18, 386);
+            this.lblName.Name = "lblName";
+            this.lblName.Size = new System.Drawing.Size(113, 36);
+            this.lblName.TabIndex = 52;
+            this.lblName.Text = "Название";
             // 
             // FormIngredientManagement
             // 
@@ -548,15 +574,15 @@
             this.tabControlMain.ResumeLayout(false);
             this.tabIngredients.ResumeLayout(false);
             this.tabIngredients.PerformLayout();
-            this.tabStock.ResumeLayout(false);
-            this.tabHistory.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.numPricePerKilogram)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvIngredients)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvStock)).EndInit();
+            this.tabStock.ResumeLayout(false);
             this.grpStockOperation.ResumeLayout(false);
             this.grpStockOperation.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numStockQuantity)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvStock)).EndInit();
+            this.tabHistory.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvHistory)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numPricePerKilogram)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -592,5 +618,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colHistoryQuantity;
         private System.Windows.Forms.NumericUpDown numPricePerKilogram;
         private System.Windows.Forms.Label lblPricePerKilogram;
+        private System.Windows.Forms.TextBox txtIngredientName;
+        private System.Windows.Forms.Label lblName;
     }
 }
