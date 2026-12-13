@@ -29,8 +29,8 @@ namespace RestaurantMenu
             // Загружает данные блюда
             txtName.Text = _dish.Name;
             cmbCategory.SelectedItem = _dish.Category;
-            txtComposition.Text = _dish.Composition;
-            txtPrice.Text = _dish.Price.ToString();
+            //txtComposition.Text = _dish.Composition;
+            txtDescription.Text = _dish.Price.ToString();
 
             // Подключает обработчики
             btnSave.Click += btnSave_Click;
@@ -39,12 +39,12 @@ namespace RestaurantMenu
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            bool success = _menuController.TryUpdateDish(
+            /*bool success = _menuController.TryUpdateDish(
                 _dish,
                 txtName.Text,
                 cmbCategory.SelectedItem as Category,
-                txtComposition.Text,
-                txtPrice.Text,
+                //txtComposition.Text,
+                txtDescription.Text,
                 out string errorMessage);
 
             if (!success)
@@ -56,7 +56,7 @@ namespace RestaurantMenu
                     MessageBoxIcon.Warning);
 
                 return;
-            }
+            }*/
 
             /*MessageBox.Show(
                 "Блюдо успешно изменено!",
@@ -72,6 +72,21 @@ namespace RestaurantMenu
         {
             DialogResult = DialogResult.Cancel;
             Close();
+        }
+
+        private void cmbIngredient_TextUpdate(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAddIngredient_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnRemoveIngredient_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

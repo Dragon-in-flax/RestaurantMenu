@@ -226,6 +226,8 @@ namespace RestaurantMenu
             // Загружает сотрудников
             if (File.Exists(_employeesFile))
             {
+                //Запустить, чтобы очистить сотрудников
+                //File.WriteAllText(_employeesFile, string.Empty);
                 string[] lines = File.ReadAllLines(_employeesFile);
                 foreach (string line in lines)
                 {

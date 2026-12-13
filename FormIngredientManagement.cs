@@ -21,82 +21,16 @@ namespace RestaurantMenu
 
             _ingredientController = new IngredientController();
 
-            ConfigureTables();
-
+            
             
 
             RefreshData();
         }
         
-        private void ConfigureTables()
-        {
-            dgvStock.AutoGenerateColumns = false;
-            dgvStock.ReadOnly = true;
-
-            dgvStock.Columns.Clear();
-
-            dgvStock.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Name",
-                HeaderText = "Ингредиент"
-            });
-
-            dgvStock.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "OnHand",
-                HeaderText = "На складе, г"
-            });
-
-            dgvStock.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Reserved",
-                HeaderText = "В резерве, г"
-            });
-
-            dgvStock.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Available",
-                HeaderText = "Доступно, г"
-            });
-
-            dgvMovements.AutoGenerateColumns = false;
-
-            dgvMovements.Columns.Clear();
-
-            dgvMovements.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Date",
-                HeaderText = "Дата"
-            });
-
-            dgvMovements.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Ingredient",
-                HeaderText = "Ингредиент"
-            });
-
-            dgvMovements.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Type",
-                HeaderText = "Операция"
-            });
-
-            dgvMovements.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Quantity",
-                HeaderText = "Количество, г"
-            });
-
-            dgvMovements.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Description",
-                HeaderText = "Описание"
-            });
-        }
 
         private void RefreshData()
         {
-            Ingredient selectedIngredient =
+            /*Ingredient selectedIngredient =
                 lstIngredients.SelectedItem as Ingredient;
 
             lstIngredients.DataSource = null;
@@ -111,7 +45,7 @@ namespace RestaurantMenu
             }
 
             RefreshStockTable();
-            RefreshMovementTable();
+            RefreshMovementTable();*/
         }
 
         private void RefreshStockTable()
@@ -146,8 +80,8 @@ namespace RestaurantMenu
                 })
                 .ToList();
 
-            dgvMovements.DataSource = null;
-            dgvMovements.DataSource = movements;
+            //dgvMovements.DataSource = null;
+            //dgvMovements.DataSource = movements;
         }
 
         private string GetMovementTypeName(StockMovementType type)
@@ -168,152 +102,46 @@ namespace RestaurantMenu
             }
         }
 
-        private void lstIngredients_SelectedIndexChanged(
-            object sender,
-            EventArgs e)
-        {
-            Ingredient ingredient =
-                lstIngredients.SelectedItem as Ingredient;
 
-            if (ingredient == null)
-                return;
-
-            txtIngredientName.Text = ingredient.Name;
-            txtPurchasePrice.Text =
-                ingredient.PurchasePricePerKg.ToString();
-        }
-
-        private void btnAddIngredient_Click(object sender, EventArgs e)
-        {
-            bool success = _ingredientController.TryAddIngredient(
-                txtIngredientName.Text,
-                txtPurchasePrice.Text,
-                out Ingredient createdIngredient,
-                out string errorMessage);
-
-            if (!success)
-            {
-                MessageBox.Show(
-                    errorMessage,
-                    "Ошибка",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return;
-            }
-
-            RefreshData();
-            lstIngredients.SelectedItem = createdIngredient;
-
-            MessageBox.Show(
-                "Ингредиент успешно добавлен!",
-                "Успех",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-        }
-
-        private void btnUpdateIngredient_Click(object sender, EventArgs e)
-        {
-            Ingredient selectedIngredient =
-                lstIngredients.SelectedItem as Ingredient;
-
-            if (selectedIngredient == null)
-            {
-                MessageBox.Show("Выберите ингредиент для изменения!");
-                return;
-            }
-
-            bool success = _ingredientController.TryUpdateIngredient(
-                selectedIngredient,
-                txtIngredientName.Text,
-                txtPurchasePrice.Text,
-                out string errorMessage);
-
-            if (!success)
-            {
-                MessageBox.Show(
-                    errorMessage,
-                    "Ошибка",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return;
-            }
-
-            RefreshData();
-
-            MessageBox.Show(
-                "Данные ингредиента успешно изменены!",
-                "Успех",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-        }
-
-        private void btnReceipt_Click(object sender, EventArgs e)
-        {
-            Ingredient selectedIngredient =
-                lstIngredients.SelectedItem as Ingredient;
-
-            bool success = _ingredientController.TryRegisterReceipt(
-                selectedIngredient,
-                txtQuantity.Text,
-                txtDescription.Text,
-                out string errorMessage);
-
-            if (!success)
-            {
-                MessageBox.Show(
-                    errorMessage,
-                    "Ошибка",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return;
-            }
-
-            RefreshData();
-
-            txtQuantity.Clear();
-            txtDescription.Clear();
-
-            MessageBox.Show("Поступление успешно зарегистрировано!");
-        }
-
-        private void btnWriteOff_Click(object sender, EventArgs e)
-        {
-            Ingredient selectedIngredient =
-                lstIngredients.SelectedItem as Ingredient;
-
-            bool success = _ingredientController.TryRegisterWriteOff(
-                selectedIngredient,
-                txtQuantity.Text,
-                txtDescription.Text,
-                out string errorMessage);
-
-            if (!success)
-            {
-                MessageBox.Show(
-                    errorMessage,
-                    "Ошибка",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return;
-            }
-
-            RefreshData();
-
-            txtQuantity.Clear();
-            txtDescription.Clear();
-
-            MessageBox.Show("Списание успешно зарегистрировано!");
-        }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
             Close();
         }
 
+        private void txtSearchIngredients_TextChanged(object sender, EventArgs e)
+        {
 
+        }
+
+        private void dgvIngredients_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dgvIngredients_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAddIngredient_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnDeleteIngredient_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnStockIn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnStockOut_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

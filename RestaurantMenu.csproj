@@ -72,6 +72,24 @@
     <Compile Include="FormRecipeManagement.Designer.cs">
       <DependentUpon>FormRecipeManagement.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FormAdmin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormAdmin.Designer.cs">
+      <DependentUpon>FormAdmin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormAdminOrders.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormAdminOrders.Designer.cs">
+      <DependentUpon>FormAdminOrders.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormRoleSelection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormRoleSelection.Designer.cs">
+      <DependentUpon>FormRoleSelection.cs</DependentUpon>
+    </Compile>
     <Compile Include="Object\Category.cs" />
     <Compile Include="Object\Dish.cs" />
     <Compile Include="Object\Employee.cs" />
@@ -82,11 +100,11 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Include="Form2.cs">
+    <Compile Include="FormEmployeeManagement.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form2.Designer.cs">
-      <DependentUpon>Form2.cs</DependentUpon>
+    <Compile Include="FormEmployeeManagement.Designer.cs">
+      <DependentUpon>FormEmployeeManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="FormatterContext.cs" />
     <Compile Include="GlobalData.cs" />
@@ -113,8 +131,8 @@
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form2.resx">
-      <DependentUpon>Form2.cs</DependentUpon>
+    <EmbeddedResource Include="FormEmployeeManagement.resx">
+      <DependentUpon>FormEmployeeManagement.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormDishEdit.resx">
       <DependentUpon>FormDishEdit.cs</DependentUpon>
@@ -127,6 +145,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormRecipeManagement.resx">
       <DependentUpon>FormRecipeManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormAdmin.resx">
+      <DependentUpon>FormAdmin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormAdminOrders.resx">
+      <DependentUpon>FormAdminOrders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FormRoleSelection.resx">
+      <DependentUpon>FormRoleSelection.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

@@ -27,17 +27,17 @@ namespace RestaurantMenu
 
         private void RefreshDishList()
         {
-            lstDishes.Items.Clear();
+            /*lstDishes.Items.Clear();
 
             foreach (Dish dish in _menuController.GetAllDishes())
             {
                 lstDishes.Items.Add(dish);
-            }
+            }*/
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            Dish selectedDish = lstDishes.SelectedItem as Dish;
+            /*Dish selectedDish = lstDishes.SelectedItem as Dish;
 
             if (selectedDish == null)
             {
@@ -67,14 +67,14 @@ namespace RestaurantMenu
 
             RefreshDishList();
 
-            MessageBox.Show("Блюдо удалено!");
+            MessageBox.Show("Блюдо удалено!");*/
         }
 
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
             // Получает выбранное блюдо
-            Dish selectedDish = lstDishes.SelectedItem as Dish;
+           /* Dish selectedDish = lstDishes.SelectedItem as Dish;
 
             if (selectedDish == null)
             {
@@ -92,13 +92,43 @@ namespace RestaurantMenu
                 {
                     RefreshDishList();
                 }
-            }
+            }*/
         }
 
 
         private void btnClose_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void btnSaveFile_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbCategoryFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnGenerate_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgvDishes_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dgvDishes_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -115,7 +115,7 @@ namespace RestaurantMenu
         private void btnOpenSubscribers_Click(object sender, EventArgs e)
         {
             //Создает вторую форму и передает туда Издателя и подписчиков
-            Form2 form2 = new Form2();
+            FormEmployeeManagement form2 = new FormEmployeeManagement();
             form2.ShowDialog(); //Блокирует Form1, пока открыта Form2
 
         }
